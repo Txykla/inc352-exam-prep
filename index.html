@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปเก็งข้อสอบ INC352: Metrology & Process Instrumentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f4f7fb;
+            --bg-card: #ffffff;
+            --bg-sidebar: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-light: #dbeafe;
+            --lo1-color: #0284c7;
+            --lo1-bg: #e0f2fe;
+            --lo2-color: #7c3aed;
+            --lo2-bg: #ede9fe;
+            --calc-color: #d97706;
+            --calc-bg: #fef3c7;
+            --exam-color: #dc2626;
+            --exam-bg: #fee2e2;
+            --success-color: #059669;
+            --success-bg: #d1fae5;
+            --border: #e2e8f0;
+            --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, .nav-title, .badge {
+            font-family: 'Prompt', sans-serif;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 290px;
+            background-color: var(--bg-sidebar);
+            color: #f8fafc;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 1.5rem 1rem;
+            z-index: 100;
+            border-right: 1px solid #1e293b;
+        }
+
+        .sidebar-header {
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #38bdf8;
+            line-height: 1.3;
+        }
+
+        .sidebar-header p {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            margin-top: 0.35rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #64748b;
+            margin: 1rem 0 0.4rem 0.5rem;
+            font-weight: 600;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-list li {
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-list a {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.88rem;
+            padding: 0.5rem 0.65rem;
+            border-radius: 0.5rem;
+            transition: all 0.18s ease;
+        }
+
+        .nav-list a:hover, .nav-list a.active {
+            background-color: #1e293b;
+            color: #38bdf8;
+            transform: translateX(3px);
+        }
+
+        .nav-num {
+            background: #334155;
+            color: #e2e8f0;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.1rem 0.45rem;
+            border-radius: 0.35rem;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 290px;
+            flex: 1;
+            padding: 2rem 2.5rem 4rem;
+            max-width: 1200px;
+        }
+
+        /* Top Sticky Control Bar */
+        .top-controls {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: rgba(244, 247, 251, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 0.85rem 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            background: #fff;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .filter-btn {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: var(--text-main);
+            padding: 0.45rem 0.85rem;
+            border-radius: 0.5rem;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .filter-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Hero Banner & LO Mapping */
+        .hero-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #fff;
+            padding: 1.75rem 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .hero-card p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .lo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .lo-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 1.2rem;
+            border-radius: 0.75rem;
+        }
+
+        .lo-box h3 {
+            font-size: 1rem;
+            color: #38bdf8;
+            margin-bottom: 0.35rem;
+        }
+
+        .lo-box p {
+            font-size: 0.88rem;
+            color: #f1f5f9;
+            margin-bottom: 0.5rem;
+        }
+
+        .lo-box ul {
+            padding-left: 1.2rem;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        /* Section Styling */
+        .topic-section {
+            margin-bottom: 2.75rem;
+            scroll-margin-top: 4.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #cbd5e1;
+        }
+
+        .section-header h2 {
+            font-size: 1.35rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.85rem;
+            padding: 1.35rem 1.5rem;
+            margin-bottom: 1.1rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.15s ease;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            color: #0f172a;
+        }
+
+        .badges {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        .badge-lo1 { background: var(--lo1-bg); color: var(--lo1-color); }
+        .badge-lo2 { background: var(--lo2-bg); color: var(--lo2-color); }
+        .badge-calc { background: var(--calc-bg); color: var(--calc-color); }
+        .badge-exam { background: var(--exam-bg); color: var(--exam-color); }
+        .badge-page { background: #f1f5f9; color: #475569; }
+
+        /* Grid inside cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.85rem;
+            margin-top: 0.75rem;
+        }
+
+        .sub-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--primary);
+            padding: 0.9rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .sub-box.lo2-border { border-left-color: var(--lo2-color); }
+        .sub-box.calc-border { border-left-color: var(--calc-color); }
+        .sub-box.exam-border { border-left-color: var(--exam-color); }
+        .sub-box.success-border { border-left-color: var(--success-color); }
+
+        .sub-box h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.35rem;
+            color: #0f172a;
+        }
+
+        /* Formula & Worked Example Boxes */
+        .formula-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            padding: 0.85rem 1.1rem;
+            border-radius: 0.5rem;
+            margin: 0.75rem 0;
+            font-size: 0.95rem;
+        }
+
+        .formula-code {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: #92400e;
+            background: #fef3c7;
+            padding: 0.15rem 0.45rem;
+            border-radius: 0.3rem;
+        }
+
+        .example-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 0.6rem;
+            padding: 1rem 1.2rem;
+            margin-top: 0.85rem;
+        }
+
+        .example-title {
+            font-family: 'Prompt', sans-serif;
+            font-weight: 600;
+            color: #166534;
+            font-size: 0.92rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 0.75rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: #fff;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.65rem 0.85rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #1e293b;
+            color: #fff;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 500;
+            font-size: 0.84rem;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        ul, ol {
+            padding-left: 1.35rem;
+        }
+
+        li {
+            margin-bottom: 0.3rem;
+        }
+
+        .highlight {
+            background: #fef08a;
+            padding: 0.05rem 0.3rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+        }
+
+        /* Flow Steps */
+        .flow-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            margin: 0.75rem 0;
+        }
+
+        .flow-step {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            padding: 0.45rem 0.8rem;
+            border-radius: 0.5rem;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .flow-arrow {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                position: relative;
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #334155;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>INC352 Study Guide</h1>
+            <p>สรุปเนื้อหาและเก็งข้อสอบจากชีทเรียน 37 หน้า แยกตาม Learning Outcomes</p>
+        </div>
+
+        <div class="nav-group-title">ภาพรวม & เก็งข้อสอบ</div>
+        <ul class="nav-list">
+            <li><a href="#lo-overview"><span class="nav-num">🎯</span> แผนผังออกสอบ (LO1 & LO2)</a></li>
+            <li><a href="#quick-selection"><span class="nav-num">⚡</span> สรุปเลือกเครื่องมือวัด (LO2)</a></li>
+            <li><a href="#formula-sheet"><span class="nav-num">🧮</span> รวมสูตรคำนวณทั้งหมด</a></li>
+        </ul>
+
+        <div class="nav-group-title">เนื้อหาแยกตามบทเรียน</div>
+        <ul class="nav-list">
+            <li><a href="#sec-1"><span class="nav-num">01</span> Metrology & Traceability</a></li>
+            <li><a href="#sec-2"><span class="nav-num">02</span> Process Control & Hierarchy</a></li>
+            <li><a href="#sec-3"><span class="nav-num">03</span> Static & Dynamic Spec</a></li>
+            <li><a href="#sec-4"><span class="nav-num">04</span> Temperature Measurement</a></li>
+            <li><a href="#sec-5"><span class="nav-num">05</span> Signal Conditioning & Noise</a></li>
+            <li><a href="#sec-6"><span class="nav-num">06</span> Force, Torque, Gyro & GPS</a></li>
+        </ul>
+
+        <div class="nav-group-title">โจทย์ตัวอย่างในชีท (ออกสอบบ่อย)</div>
+        <ul class="nav-list">
+            <li><a href="#ex-control-loop"><span class="nav-num">Ex1</span> วิเคราะห์ PV, MV, SP ใน Loop</a></li>
+            <li><a href="#ex-uncertainty"><span class="nav-num">Ex2</span> คำนวณ Error & Uncertainty</a></li>
+            <li><a href="#ex-drift"><span class="nav-num">Ex3</span> คำนวณ Zero & Sensitivity Drift</a></li>
+            <li><a href="#ex-tc-rtd"><span class="nav-num">Ex4</span> โจทย์ Thermocouple & RTD</a></li>
+            <li><a href="#ex-bridge"><span class="nav-num">Ex5</span> โจทย์ Op-Amp & Wheatstone</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Sticky Search and Filter Bar -->
+        <div class="top-controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 พิมพ์ค้นหาหัวข้อ เช่น RTD, Kibble, Wheatstone, Drift, GPS, 3-wire..." onkeyup="filterContent()">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterByTag('all', this)">ทั้งหมด</button>
+                <button class="filter-btn" onclick="filterByTag('lo1', this)">เน้น LO1 (หลักการทำงาน)</button>
+                <button class="filter-btn" onclick="filterByTag('lo2', this)">เน้น LO2 (การเลือก & สเปก)</button>
+                <button class="filter-btn" onclick="filterByTag('calc', this)">พาร์ทคำนวณ & โจทย์</button>
+                <button class="filter-btn" onclick="filterByTag('exam', this)">🔥 เก็งจุดออกสอบเน้นๆ</button>
+            </div>
+        </div>
+
+        <!-- Hero Card: Learning Outcomes Mapping -->
+        <section id="lo-overview" class="hero-card">
+            <h2>🎯 วิเคราะห์แนวข้อสอบจาก Course Learning Outcomes</h2>
+            <p>จัดโครงสร้างใหม่จากไฟล์จดบันทึก INC352 ทั้ง 37 หน้า เพื่อให้อ่านง่าย ค้นหาไว และเชื่อมโยงกับสิ่งที่อาจารย์ใช้ออกข้อสอบโดยตรง</p>
+            <div class="lo-grid">
+                <div class="lo-box">
+                    <h3>LO 1: อธิบายหลักการทำงานของเครื่องมือวัดในงานอุตสาหกรรม</h3>
+                    <p>Able to explain the principles of instrument or measuring devices used for measuring various variables in industrial applications.</p>
+                    <ul>
+                        <li><strong>มาตรฐานการวัด (Standards):</strong> Kibble Balance (มวล 1 kg อิงค่าคงที่พลังค์), Weston Cell vs Josephson Voltage, ITS-90 & Dry-block calibrator</li>
+                        <li><strong>โครงสร้างระบบ:</strong> 8 บล็อกของเครื่องมือวัด, Control Loop (PV, SP, MV), พีระมิดควบคุม (Field/PLC/DCS/SCADA/MES/ERP), โครงสร้าง DDC vs DCS vs FCS</li>
+                        <li><strong>หลักการเซนเซอร์อุณหภูมิ:</strong> Bimetallic, Liquid-in-glass (3 ระยะจุ่ม), Filled thermal, Thermocouple (Seebeck + กฎ 3 ข้อ + CJC), RTD (2, 3, 4 สาย), Thermistor (NTC/PTC), Pyrometer (Emissivity)</li>
+                        <li><strong>วงจรปรับแต่งสัญญาณ & แรง/การเคลื่อนที่:</strong> Op-Amp 11 แบบ, Instrumentation Amp, Wheatstone Bridge, Optoisolator, Accelerometer 3 แบบ, Strain Gauge Load Cell, Gyroscope 3 แบบ, GPS 3 ส่วน</li>
+                    </ul>
+                </div>
+                <div class="lo-box">
+                    <h3>LO 2: อธิบายสเปกและเลือกเครื่องมือวัดให้เหมาะกับงาน</h3>
+                    <p>Able to explain and select measuring devices according to specifications.</p>
+                    <ul>
+                        <li><strong>การตีความสเปก (Static & Dynamic Specs):</strong> Accuracy (%F.S. vs ค่าจริง), Precision, Repeatability vs Reproducibility, Resolution, Tolerance, Range vs Span</li>
+                        <li><strong>การประเมินความคลาดเคลื่อน:</strong> Uncertainty Type A & Type B, Zero Drift vs Sensitivity Drift เมื่ออุณหภูมิแวดล้อมเปลี่ยน</li>
+                        <li><strong>การตอบสนองเชิงเวลา:</strong> 0th, 1st, 2nd Order Instruments, Time Constant (63.2%), Dead time, Damping Ratio (Underdamped / Critically Damped / Overdamped)</li>
+                        <li><strong>การเลือกใช้งาน (Selection Matrix):</strong> เลือกชนิด Thermocouple (J, K, T, E, R, S) และหัววัด (Grounded, Ungrounded, Exposed), เลือก RTD vs TC vs Thermistor vs Pyrometer, เลือกการเดินสาย Ground/Shield ลด Noise</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Selection Matrix Section (Direct LO2 Cheat Sheet) -->
+        <section id="quick-selection" class="topic-section">
+            <div class="section-header">
+                <h2>⚡ ตารางสรุปการเลือกเครื่องมือวัดตามโจทย์กำหนด (LO2 Cheat Sheet)</h2>
+            </div>
+
+            <div class="card" data-tags="lo2 exam">
+                <div class="card-header">
+                    <h3>ตารางตัดสินใจเลือกเครื่องมือเมื่อโจทย์กำหนดเงื่อนไขหน้างาน (Selection Guide)</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo2">LO2: การเลือกเครื่องมือ</span>
+                        <span class="badge badge-exam">🔥 ออกสอบวิเคราะห์แน่นอน</span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>เงื่อนไข / ความต้องการของหน้างาน (Specification / Scenario)</th>
+                                <th>อุปกรณ์หรือรูปแบบที่ต้องเลือก (Best Choice)</th>
+                                <th>เหตุผลทางวิศวกรรมสำหรับเขียนตอบ (Key Justification)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ต้องการวัดอุณหภูมิที่<strong>แม่นยำสูง เสถียรที่สุด และเป็นเชิงเส้น (Linear)</strong> ในช่วง -200 ถึง 850 °C (เช่น งาน Lab, ยา, อาหาร)</td>
+                                <td><strong>RTD (Pt100) แบบ 3 สาย หรือ 4 สาย</strong></td>
+                                <td>มีความแม่นยำและเสถียรภาพสูงกว่า Thermocouple มีค่า Drift ต่ำ และความสัมพันธ์ระหว่าง R กับ T เป็นเชิงเส้น (ใช้ 4 สายในห้อง Lab เพื่อตัดผลของความต้านทานสายไฟอย่างสมบูรณ์ หรือ 3 สายในงานอุตสาหกรรมทั่วไป)</td>
+                            </tr>
+                            <tr>
+                                <td>ต้องการวัดอุณหภูมิ<strong>สูงมาก (ถึง 1700 °C) ทนแรงสั่นสะเทือน (Robust) ตอบสนองไว ราคาประหยัด</strong> (เช่น เตาเผา, เครื่องยนต์)</td>
+                                <td><strong>Thermocouple (เช่น Type K หรือ Type R/S สำหรับอุณหภูมิสูงจัด)</strong></td>
+                                <td>ทำงานด้วย Seebeck effect ไม่ต้องใช้ไฟเลี้ยง (Self-powered) โครงสร้างแข็งแรงทนการสั่นสะเทือน และมีช่วงการวัดกว้างที่สุด</td>
+                            </tr>
+                            <tr>
+                                <td>ใช้ Thermocouple ต่อเข้ากับ<strong>ระบบ PLC หรือ Instrumentation ที่ไวต่อสัญญาณรบกวนทางไฟฟ้าและ Ground Loop</strong></td>
+                                <td><strong>Ungrounded Junction Thermocouple</strong></td>
+                                <td>จุดวัดถูกแยกฉนวนออกจากปลอกโลหะ (Isolated from sheath) จึงป้องกันปัญหา Ground Loop และให้ภูมิคุ้มกันต่อสัญญาณรบกวน (Noise Immunity) ดีที่สุด แม้จะตอบสนองช้ากว่าแบบ Grounded เล็กน้อย</td>
+                            </tr>
+                            <tr>
+                                <td>ใช้ Thermocouple วัดอุณหภูมิทั่วไปในโรงงานที่มี<strong>แรงดันสูงหรือสารกัดกร่อน แต่ต้องการการตอบสนองที่เร็ว</strong></td>
+                                <td><strong>Grounded Junction Thermocouple (+ Thermowell หากต้องการถอดซ่อมบำรุงโดยไม่หยุดระบบ)</strong></td>
+                                <td>เชื่อมจุดวัดติดกับปลอกโลหะ ทำให้ถ่ายเทความร้อนได้ไวพร้อมการปกป้องเชิงกลที่ดี (หมายเหตุ: หากใส่ Thermowell จะช่วยป้องกันหัววัดและทำความสะอาดง่ายขึ้น แต่จะทำให้การตอบสนองช้าลง)</td>
+                            </tr>
+                            <tr>
+                                <td>ต้องการวัดอุณหภูมิในช่วงแคบ (-55 ถึง 150 °C) แต่ต้องการ<strong>ความไวสูงมาก (High Sensitivity) ตอบสนองเร็ว ขนาดเล็ก</strong> (เช่น แอร์, แบตเตอรี่)</td>
+                                <td><strong>Thermistor (NTC)</strong></td>
+                                <td>ความต้านทานเปลี่ยนแปลงถึง 3 ถึง 5% ต่อ 1 °C ให้สัญญาณเอาต์พุตสูงและไวต่อการเปลี่ยนแปลงอุณหภูมิเล็กน้อยได้ดีมาก แม้กราฟจะไม่เป็นเชิงเส้น (Non-linear)</td>
+                            </tr>
+                            <tr>
+                                <td>วัตถุ<strong>ร้อนจัด (>1000 ถึง 3000 °C) กำลังเคลื่อนที่ อยู่ไกล หรืออยู่ในพื้นที่อันตรายสัมผัสไม่ได้</strong></td>
+                                <td><strong>Radiation Pyrometer หรือ Infrared Camera</strong></td>
+                                <td>เป็นการวัดแบบไม่สัมผัส (Non-contact) โดยตรวจจับรังสีความร้อน ต้องพิจารณาค่า Emissivity ของพื้นผิวและอัตราส่วน Distance-to-Spot (D:S ratio)</td>
+                            </tr>
+                            <tr>
+                                <td>ต้องการแสดงค่าอุณหภูมิหน้างาน (Local Indication) หรือทำสวิตช์ตัดต่อความร้อน<strong>โดยไม่ใช้ไฟเลี้ยงเลย</strong></td>
+                                <td><strong>Bimetallic Thermometer / Filled Thermal System</strong></td>
+                                <td>เป็น Passive instrument ที่อาศัยการขยายตัวทางความร้อนของโลหะต่างชนิดกัน (Bimetallic) หรือของไหลในกระเปาะ โครงสร้างเรียบง่ายและทนทาน</td>
+                            </tr>
+                            <tr>
+                                <td>ต้องการขยายสัญญาณความต่างศักย์ขนาดเล็กมาก (ระดับ mV หรือ µV จาก Thermocouple/Bridge) ท่ามกลาง<strong>สัญญาณรบกวนแบบ Common-mode สูง</strong></td>
+                                <td><strong>Instrumentation Amplifier</strong></td>
+                                <td>มีค่า Input Impedance สูงมาก (~300 MΩ) จึงไม่ดึงกระแสจากเซนเซอร์ และมีค่า CMRR สูง (>100 dB) ช่วยหักล้างสัญญาณรบกวนที่เข้ามาพร้อมกันทั้งสองสาย</td>
+                            </tr>
+                            <tr>
+                                <td>ต้องการส่งสัญญาณจากวงจรควบคุมแรงดันต่ำไปสั่งงาน<strong>มอเตอร์ โซลินอยด์ หรือโหลดแรงดันสูง โดยไม่ให้ไฟย้อนกลับมาทำลายวงจร</strong></td>
+                                <td><strong>Optoisolator (Optocoupler)</strong></td>
+                                <td>ส่งสัญญาณด้วยแสงอินฟราเรด (IRED ไปยัง Phototransistor/Triac) ทำให้แยกกราวด์และแยกทางไฟฟ้าออกจากกันโดยสมบูรณ์ (Electrical & Noise Isolation)</td>
+                            </tr>
+                            <tr>
+                                <td>เลือกเซนเซอร์วัดความเร่ง/การสั่นสะเทือน/แรง: <strong>(1) การสั่นสะเทือนความถี่สูง (Vibration) vs (2) ความเร่ง/การเคลื่อนที่ (Acceleration/Motion) vs (3) แรงกด/แรงกระแทก (Force)</strong></td>
+                                <td><strong>(1) Piezoelectric<br>(2) Variable Capacitance<br>(3) Piezoresistive / Strain Gauge</strong></td>
+                                <td>ตามสรุปในชีทหน้า 33: Vibration ใช้ Piezoelectric, Acceleration และ Motion ใช้ Variable Capacitance, ส่วน Force ใช้ Piezoresistive หรือ Strain Gauge Load Cell</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Metrology & Traceability -->
+        <section id="sec-1" class="topic-section">
+            <div class="section-header">
+                <h2>01. Metrology, Traceability & Primary Standards (หน้า 1 ถึง 3)</h2>
+            </div>
+
+            <div class="card" data-tags="lo1 exam">
+                <div class="card-header">
+                    <h3>1.1 ความหมายและประเภทของมาตรวิทยา (Metrology)</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1: หลักการพื้นฐาน</span>
+                        <span class="badge badge-page">หน้า 1</span>
+                    </div>
+                </div>
+                <p><strong>Metrology (มาตรวิทยา):</strong> ศาสตร์แห่งการวัด (Science of measurement) ที่ทำให้การวัดมีความหมายเดียวกันและสามารถเปรียบเทียบกันได้ทั่วโลก (เช่น หน่วย SI พื้นฐาน 7 หน่วย ได้แก่ m, kg, s, K, A, mol, cd) แบ่งออกเป็น 3 สาขาหลัก:</p>
+                <div class="grid-3">
+                    <div class="sub-box">
+                        <h4>1. Scientific Metrology</h4>
+                        <p>สถาปนาและสร้างหน่วยมาตรฐานการวัด พัฒนาวิธีวัดใหม่ๆ สร้างมาตรฐานปฐมภูมิ (Realisation of standard) และถ่ายทอดความสามารถสอบกลับได้สู่สังคม</p>
+                    </div>
+                    <div class="sub-box">
+                        <h4>2. Legal Metrology</h4>
+                        <p>มาตรวิทยาทางกฎหมาย รับรองความถูกต้องของการวัดที่เกี่ยวกับการค้า กฎหมาย สุขภาพ ความปลอดภัย และสิ่งแวดล้อม เพื่อปกป้องทั้งผู้ซื้อและผู้ขาย</p>
+                    </div>
+                    <div class="sub-box">
+                        <h4>3. Industrial Metrology</h4>
+                        <p>การประยุกต์ใช้การวัดในอุตสาหกรรมการผลิตและกระบวนการต่างๆ เพื่อควบคุมคุณภาพของผลิตภัณฑ์</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-tags="lo1 lo2 exam">
+                <div class="card-header">
+                    <h3>1.2 Calibration vs. Traceability และพีระมิดการสอบกลับได้</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-lo2">LO2</span>
+                        <span class="badge badge-exam">🔥 ออกสอบบ่อย</span>
+                        <span class="badge badge-page">หน้า 1, 10, 16</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="sub-box">
+                        <h4>Calibration (การสอบเทียบ)</h4>
+                        <p>การเปรียบเทียบค่าที่วัดได้จากเครื่องมือที่ต้องการตรวจสอบ (Device Under Test: DUT หรือ IUT) กับมาตรฐานการสอบเทียบ (Calibration Standard) ที่ทราบค่าความแม่นยำแน่นอน รวมถึงการปรับแก้ (Adjustment)</p>
+                    </div>
+                    <div class="sub-box lo2-border">
+                        <h4>Traceability (ความสามารถสอบกลับได้)</h4>
+                        <p>คุณสมบัติของผลการวัดที่สามารถเชื่อมโยงกลับไปยังมาตรฐานอ้างอิง (ระดับชาติหรือนานาชาติ) ผ่าน<strong>ห่วงโซ่ของการเปรียบเทียบที่ไม่ขาดตอน (Unbroken chain of calibrations)</strong> โดยมีเอกสารรับรองในทุกขั้นตอน และทุกขั้นจะส่งผลต่อค่าความไม่แน่นอน (Uncertainty)</p>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 1rem;">ลำดับชั้นพีระมิดความสามารถสอบกลับได้ (Traceability Hierarchy Pyramid)</h4>
+                <div class="flow-steps">
+                    <div class="flow-step">1. SI Definition / BIPM (สูงสุด)</div>
+                    <span class="flow-arrow">➔</span>
+                    <div class="flow-step">2. National Standards (NMIs: NIMT, NIST, PTB, NPL, NMIJ)</div>
+                    <span class="flow-arrow">➔</span>
+                    <div class="flow-step">3. Reference Standards (ISO/IEC 17025 Accredited Labs)</div>
+                    <span class="flow-arrow">➔</span>
+                    <div class="flow-step">4. Working / Factory Standards (In-house Lab)</div>
+                    <span class="flow-arrow">➔</span>
+                    <div class="flow-step">5. Test / Inspection Equipment (เครื่องมือวัดหน้างาน)</div>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--exam-color); font-weight: 600;">
+                    ⚠️ จุดเน้นข้อสอบ: ยิ่งลงมาด้านล่างของพีระมิด ค่าความไม่แน่นอนของการวัด (Measurement Uncertainty) จะยิ่งเพิ่มขึ้น (เช่น มาตรฐานอุณหภูมิ NIMT: National Standard 0.001 K ➔ Reference Standard 0.005 K ➔ Working Standard 0.05 K ➔ เครื่องมือวัดอุตสาหกรรม 0.5 K)
+                </p>
+            </div>
+
+            <div class="card" data-tags="lo1 exam">
+                <div class="card-header">
+                    <h3>1.3 มาตรฐานปฐมภูมิของมวล (1 kg) และแรงดันไฟฟ้า (Voltage Standards)</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1: หลักการเครื่องมือมาตรฐาน</span>
+                        <span class="badge badge-exam">🔥 เก็งข้อสอบบรรยาย</span>
+                        <span class="badge badge-page">หน้า 1, 2</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="sub-box exam-border">
+                        <h4>วิวัฒนาการของมาตรฐานมวล 1 กิโลกรัม & Kibble Balance</h4>
+                        <ul>
+                            <li><strong>ปี 1795:</strong> นิยามจากมวลของน้ำบริสุทธิ์ปริมาตร 1 ลิตร</li>
+                            <li><strong>ปี 1799:</strong> แท่งแพลทินัม <em>Kilogramme des Archives</em></li>
+                            <li><strong>ปี 1889:</strong> <strong>IPK (International Prototype of the Kilogram)</strong> หรือ <em>Le Grand K</em> ทำจากโลหะผสม Platinum-Iridium เก็บในครอบแก้วสุญญากาศ 3 ชั้นที่ BIPM <strong>ข้อเสีย:</strong> เป็นวัตถุทางกายภาพ (Physical object) มวลจึงเปลี่ยนแปลงได้ตามเวลา</li>
+                            <li><strong>ปี 2019 (เปลี่ยนนิยามใหม่):</strong> ผูกนิยามของกิโลกรัมเข้ากับค่าคงที่พื้นฐานทางฟิสิกส์ คือ <strong>ค่าคงที่ของพลังค์ (Planck constant, h = 6.62607015 × 10<sup>-34</sup> kg·m<sup>2</sup>·s<sup>-1</sup>)</strong></li>
+                            <li><strong>Kibble Balance (Watt Balance):</strong> เครื่องมือวัดแบบ Electromechanical ที่วัดน้ำหนักอย่างแม่นยำสูง โดยปรับกระแสไฟฟ้าและแรงดันไฟฟ้าในขดลวดแม่เหล็กไฟฟ้า (Electromagnet) เพื่อสร้างแรงดึงชดเชย (Compensating force) ให้สมดุลกับน้ำหนักของมวล</li>
+                            <li><strong>อีกวิธีปฐมภูมิ:</strong> X-Ray Crystal Density (XRCD) โดยนับจำนวนอะตอมในทรงกลมซิลิคอน (Silicon-28 sphere)</li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>มาตรฐานปฐมภูมิของแรงดันไฟฟ้า (Primary Voltage Standards)</h4>
+                        <ul>
+                            <li><strong>1. Weston Standard Cell (ค.ศ. 1893 โดย Edward Weston):</strong>
+                                <br>เป็นเซลล์เคมีเปียก (Wet-chemical cell รูปตัว H) ที่สร้างแรงดันไฟฟ้ากระแสตรงที่เสถียรมาก โดยมีค่าแรงดัน <strong>1.018 V ที่อุณหภูมิห้อง</strong> เคยใช้เป็นมาตรฐานสากลของ EMF ระหว่างปี 1911 ถึง 1990 สำหรับสอบเทียบโวลต์มิเตอร์</li>
+                            <li><strong>2. Josephson Voltage Standard (JVS - มาตรฐานปัจจุบัน):</strong>
+                                <br>ใช้วงจรรวมตัวนำยวดยิ่ง (Superconducting integrated circuit) สร้างแรงดันไฟฟ้าที่เสถียรสูงมาก โดยค่าแรงดันขึ้นอยู่กับความถี่ที่ป้อนเข้าไปและค่าคงที่พื้นฐานทางฟิสิกส์เท่านั้น จัดเป็น <strong>Intrinsic Standard</strong> (มาตรฐานที่ไม่ขึ้นกับวัตถุทางกายภาพ)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-tags="lo2">
+                <div class="card-header">
+                    <h3>1.4 Calibration Certificate vs. Test Report</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo2">LO2: การอ่านใบรับรองสเปก</span>
+                        <span class="badge badge-page">หน้า 3, 12</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="sub-box">
+                        <h4>Calibration Certificate (ใบรับรองการสอบเทียบ)</h4>
+                        <p>บันทึกผลการสอบเทียบของเครื่องมือวัดเฉพาะชิ้น มีการเชื่อมโยงกับมาตรฐานทางมาตรวิทยาตาม <strong>ISO/IEC 17025</strong> ต้องมีองค์ประกอบสำคัญ 8 ข้อ:</p>
+                        <ol>
+                            <li>ชื่อและรายละเอียดห้องปฏิบัติการที่ได้รับการรับรอง (Accredited Lab)</li>
+                            <li>มาตรฐานอ้างอิงที่ใช้ (Reference standard)</li>
+                            <li>ผลการวัดและค่าแก้ (Measurement result & Calibration correction)</li>
+                            <li>ค่าความไม่แน่นอนของการวัด (Measurement uncertainty)</li>
+                            <li>ข้อความระบุความสามารถสอบกลับได้ (Traceability statement)</li>
+                            <li>หน่วยงานระดับสูงกว่าที่อ้างอิงถึง (Higher lab/organization)</li>
+                            <li>ข้อกำหนดตามมาตรฐาน ISO/IEC 17025</li>
+                            <li>โลโก้ของหน่วยรับรอง (Accreditation body logo เช่น UKAS)</li>
+                        </ol>
+                    </div>
+                    <div class="sub-box lo2-border">
+                        <h4>Test Report (รายงานผลการทดสอบ)</h4>
+                        <p>รายงานที่แสดงสมรรถนะของผลิตภัณฑ์ (Product performance) ว่าเป็นไปตามเกณฑ์หรือไม่ โดย<strong>ไม่จำเป็นต้องเชื่อมโยงกับห่วงโซ่มาตรฐานทางมาตรวิทยา (Metrological standard)</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Process Instrumentation & Control Systems -->
+        <section id="sec-2" class="topic-section">
+            <div class="section-header">
+                <h2>02. Process Instrumentation, Control Loop & System Architecture (หน้า 3 ถึง 8)</h2>
+            </div>
+
+            <div class="card" data-tags="lo1">
+                <div class="card-header">
+                    <h3>2.1 บล็อกไดอะแกรม 8 ส่วนของระบบเครื่องมือวัด (Instrumentation Block Diagram)</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1: โครงสร้างเครื่องมือวัด</span>
+                        <span class="badge badge-page">หน้า 3</span>
+                    </div>
+                </div>
+                <p>เครื่องมือวัดในงานอุตสาหกรรม (Process Instrumentation) ทำหน้าที่บันทึก เฝ้าติดตาม แสดงผล และควบคุมตัวแปรทางกายภาพ (เช่น อุณหภูมิ ความดัน pH ระดับ อัตราการไหล) โดยมักส่งสัญญาณมาตรฐานอะนาล็อก <strong>4 ถึง 20 mA</strong> หรือ <strong>±10 V</strong> ประกอบด้วยบล็อกการทำงานสูงสุด 8 ส่วน (เครื่องมือหนึ่งชิ้นไม่จำเป็นต้องมีครบทั้ง 8 ส่วน):</p>
+                <div class="grid-2">
+                    <ol>
+                        <li><strong>Primary sensing element:</strong> ตรวจรับค่าที่ต้องการวัด (Measurand) จากกระบวนการโดยตรง</li>
+                        <li><strong>Transducer:</strong> เปลี่ยนพลังงานจากรูปแบบหนึ่งไปเป็นสัญญาณไฟฟ้า (Electrical signal)</li>
+                        <li><strong>Signal conditioner:</strong> ปรับแต่งหรือเตรียมสัญญาณจากข้อ 2 ให้เหมาะกับบล็อกถัดไป</li>
+                        <li><strong>Variable conversion element:</strong> แปลงสัญญาณจากรูปแบบหนึ่งไปสู่อีกรูปแบบหนึ่ง (เช่น แปลง Analog เป็น Digital ด้วย ADC)</li>
+                    </ol>
+                    <ol start="5">
+                        <li><strong>Variable manipulation element:</strong> ปรับขนาดหรือขยายค่าของสัญญาณ (เช่น Amplifier ขยายสัญญาณ)</li>
+                        <li><strong>Data transmission element:</strong> ส่งข้อมูลหรือสัญญาณจากอุปกรณ์หนึ่งไปยังอีกอุปกรณ์หนึ่ง</li>
+                        <li><strong>Data presentation element:</strong> แสดงค่าที่วัดได้ในรูปแบบที่ผู้ปฏิบัติงาน (Operator) เข้าใจได้</li>
+                        <li><strong>Controlling element:</strong> นำสัญญาณป้อนกลับ (Feedback) ไปควบคุมกระบวนการหรืออินพุตของระบบ</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card" data-tags="lo1 lo2">
+                <div class="card-header">
+                    <h3>2.2 ประเภทของงานอุตสาหกรรม และ Open-Loop vs. Closed-Loop Control</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-lo2">LO2</span>
+                        <span class="badge badge-page">หน้า 3, 4</span>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="sub-box">
+                        <h4>1. Process Control (Continuous)</h4>
+                        <p>กระบวนการต่อเนื่องที่ตัวแปรเปลี่ยนแปลงตลอดเวลา เช่น ปิโตรเคมี, น้ำมันและก๊าซ, โรงปูนซีเมนต์, โรงไฟฟ้า</p>
+                    </div>
+                    <div class="sub-box">
+                        <h4>2. Batch Control (Semi-continuous)</h4>
+                        <p>การผลิตสินค้าเป็นกลุ่มหรือปริมาณที่กำหนดภายในกรอบเวลา (Batch production) เช่น เคมีภัณฑ์, ยา (Pharmaceutical), โรงเบียร์, อาหารและเครื่องดื่ม</p>
+                    </div>
+                    <div class="sub-box">
+                        <h4>3. Manufacturing (Discrete)</h4>
+                        <p>กระบวนการแยกชิ้น (Discrete/On-Off) มักใช้ <strong>PLC</strong> ในงาน Sequence control เช่น ประกอบรถยนต์, บรรจุขวด, อิเล็กทรอนิกส์</p>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 1rem;">
+                    <div class="sub-box">
+                        <h4>Open-Loop Control (ระบบควบคุมวงเปิด)</h4>
+                        <p>ไม่มีสัญญาณป้อนกลับ (No feedback) มักใช้ตัวแปร Binary (On/Off) และการสั่งงานตามลำดับเวลา (Sequential/Clock) เหมาะกับงาน Discrete manufacturing</p>
+                    </div>
+                    <div class="sub-box lo2-border">
+                        <h4>Closed-Loop Control (ระบบควบคุมวงปิด)</h4>
+                        <p>มีสัญญาณป้อนกลับ (Feedback) จากการวัดค่าจริงมาเปรียบเทียบกับค่าเป้าหมาย คำนวณค่าความคลาดเคลื่อน <span class="formula-code">Error = SP - PV</span> เหมาะกับงาน Continuous process control</p>
+                    </div>
+                </div>
+                <p style="margin-top: 0.65rem;"><strong>เหตุผลที่ต้องใช้ระบบอัตโนมัติ (Why Automation?):</strong> 1. ความปลอดภัย (Safety) 2. คุณภาพสม่ำเสมอ (Quality) 3. ความสามารถในการควบคุม (Controllability) 4. ประหยัดต้นทุน (Cost saving)</p>
+            </div>
+
+            <div id="ex-control-loop" class="card" data-tags="lo1 lo2 calc exam">
+                <div class="card-header">
+                    <h3>2.3 องค์ประกอบใน Control Loop และเฉลยโจทย์ตัวอย่างในชีท 2 ข้อ</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-calc">โจทย์ในชีท</span>
+                        <span class="badge badge-exam">🔥 เก็งออกสอบ 100%</span>
+                        <span class="badge badge-page">หน้า 4, 5</span>
+                    </div>
+                </div>
+                <p><strong>4 องค์ประกอบหลักใน Control Loop:</strong> (1) <strong>Process</strong> = สิ่งที่ต้องการควบคุม, (2) <strong>Sensor/Transmitter</strong> = วัดค่าตัวแปรจากกระบวนการแล้วแปลงเป็นสัญญาณมาตรฐาน, (3) <strong>Controller</strong> = ประมวลผลเปรียบเทียบ SP กับ PV แล้วสร้าง Control action (CO), (4) <strong>Final Control Element</strong> = อุปกรณ์ตัวสุดท้ายที่ลงมือเปลี่ยนแปลงกระบวนการ (เช่น Control Valve)</p>
+                <p><strong>3 ตัวแปรสำคัญ:</strong> <span class="highlight">PV (Process Variable)</span> = ค่าที่วัดได้จากกระบวนการ, <span class="highlight">SP (Set Point)</span> = ค่าเป้าหมายที่ต้องการ, <span class="highlight">MV (Manipulated Variable)</span> = ตัวแปรที่ถูกปรับโดยวาล์วเพื่อไปบังคับให้ PV เข้าสู่ SP (ส่วน <strong>Disturbance</strong> คือตัวแปรรบกวนภายนอก)</p>
+
+                <div class="grid-2">
+                    <div class="example-box">
+                        <div class="example-title">📌 โจทย์ตัวอย่างที่ 1 (หน้า 5): ระบบควบคุมระดับน้ำในถัง (Tank Level Control)</div>
+                        <p><strong>คำถาม:</strong> จากรูปถังน้ำที่มี Capacitance probe และ On-off control valve จงระบุค่า PV, MV, วาด Block Diagram และอธิบายหน้าที่</p>
+                        <ul>
+                            <li><strong>PV (Process Variable):</strong> ระดับน้ำในถัง (Water level in tank)</li>
+                            <li><strong>MV (Manipulated Variable):</strong> อัตราการไหลของน้ำขาเข้า (Flow of water supply)</li>
+                            <li><strong>SP (Set Point):</strong> ค่าเป้าหมายระดับน้ำที่ตั้งไว้ที่ Controller</li>
+                            <li><strong>การทำงานใน Block Diagram:</strong> Controller รับค่า SP เปรียบเทียบกับระดับน้ำที่วัดได้จาก <strong>Capacitance probe (Sensor)</strong> แล้วส่งสัญญาณไปสั่งเปิดหรือปิด <strong>On-off control valve (Final control element)</strong> เพื่อควบคุมปริมาณน้ำเข้าถัง (Process)</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-title">📌 โจทย์ตัวอย่างที่ 2 (หน้า 5): ระบบแลกเปลี่ยนความร้อน (Heat Exchanger)</div>
+                        <p><strong>คำถาม:</strong> จากรูปเครื่องแลกเปลี่ยนความร้อนที่ใช้น้ำร้อน/ไอน้ำต้มน้ำ จงระบุ PV, MV และหมายเลข 1, 3, 4</p>
+                        <ul>
+                            <li><strong>PV (Process Variable):</strong> อุณหภูมิของน้ำขาออก (Outlet water temperature)</li>
+                            <li><strong>MV (Manipulated Variable):</strong> อัตราการไหลของไอน้ำขาเข้า (Steam flow rate)</li>
+                            <li><strong>หมายเลข 1:</strong> Control Valve (Final control element ทำหน้าที่ปรับอัตราการไหลของไอน้ำ)</li>
+                            <li><strong>หมายเลข 3:</strong> Temperature Sensor (ตรวจวัดอุณหภูมิน้ำขาออก)</li>
+                            <li><strong>หมายเลข 4:</strong> Set Point (SP ค่าอุณหภูมิเป้าหมายที่ป้อนเข้า Controller)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-tags="lo1 exam">
+                <div class="card-header">
+                    <h3>2.4 ลำดับชั้นระบบควบคุมขนาดใหญ่ (ERP / MES / SCADA / DCS / PLC) & สถาปัตยกรรมระบบ</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1: ระบบควบคุมในโรงงาน</span>
+                        <span class="badge badge-exam">🔥 ออกสอบเปรียบเทียบ</span>
+                        <span class="badge badge-page">หน้า 4, 5, 6, 7, 8</span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ระดับชั้น (Level)</th>
+                                <th>ระบบหลัก (System)</th>
+                                <th>หน้าที่หลัก (Functions)</th>
+                                <th>ความเร็วตอบสนอง & ลักษณะข้อมูล</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Level 4: Planning / Corporate Level</strong></td>
+                                <td><strong>ERP</strong> (Enterprise Resource Planning)</td>
+                                <td>บริหารระดับองค์กรและธุรกิจ การเงิน บัญชี ทรัพยากรบุคคล การสั่งซื้อ วางแผนการผลิตระยะยาว</td>
+                                <td>ช้าที่สุด (Weeks / Months / Years) ข้อมูลผ่านการสรุปและประมวลผลซับซ้อน</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Level 3: Execution / Plant Level</strong></td>
+                                <td><strong>MES</strong> (Manufacturing Execution System)</td>
+                                <td><strong>ตัวกลางเชื่อมระหว่าง ERP กับหน้างานผลิตจริง</strong> จัดการตารางการผลิต (ผลิตอะไร เมื่อไหร่ เครื่องไหน จำนวนเท่าใด) จัดการสูตรการผลิต (Recipe), บันทึก Batch record, จัดสรรคน/วัตถุดิบ/เครื่องจักร</td>
+                                <td>ระดับ Hours / Days จัดการข้อมูลการผลิตและการทำงานของโรงงาน</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Level 2: Supervisory / Group Level</strong></td>
+                                <td><strong>SCADA / HMI / Operator Console</strong></td>
+                                <td>ห้องควบคุม (Control room) แสดงผลภาพรวมของโรงงาน แจ้งเตือน (Alarm) ดูกราฟแนวโน้ม (Trend) บันทึกประวัติ และปรับค่า Set-point ให้กลุ่มย่อย</td>
+                                <td>ระดับ Seconds / Minutes นำเสนอข้อมูลที่ซับซ้อนให้ผู้ปฏิบัติงาน</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Level 1: Direct / Unit Control Level</strong></td>
+                                <td><strong>DCS / PLC Controllers</strong></td>
+                                <td>รับค่าการวัด ประมวลผลการควบคุมวงปิด (Closed-loop regulation) ทำ Sequencing และระบบป้องกัน (Interlocking)</td>
+                                <td>เร็วมาก (~0.1 s ถึง Seconds) ข้อมูลดิบปริมาณมาก ประมวลผลตรงไปตรงมา</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Level 0: Field Level</strong></td>
+                                <td><strong>Sensors & Actuators</strong></td>
+                                <td>เชื่อมต่อกับฮาร์ดแวร์ของโรงงานโดยตรง วัดค่าและส่งสัญญาณ (Data acquisition & transmission)</td>
+                                <td>เร็วที่สุด (Milliseconds / ~0.1 s) ข้อมูลดิบจำนวนมหาศาล</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid-3" style="margin-top: 1rem;">
+                    <div class="sub-box">
+                        <h4>1. Centralized (DDC)</h4>
+                        <p><strong>Direct Digital Control:</strong> ใช้คอมพิวเตอร์ส่วนกลาง (Mainframe) เพียงจุดเดียวควบคุมทุกอย่างโดยตรง หากศูนย์กลางล่มจะกระทบทั้งระบบ</p>
+                    </div>
+                    <div class="sub-box">
+                        <h4>2. Decentralized (DCS)</h4>
+                        <p><strong>Distributed Control System:</strong> กระจายหน้าที่การควบคุมไปยัง Controller หลายตัวที่สื่อสารกันแบบ Peer บน Control bus แต่ยังมีระบบ Supervisory ส่วนกลางคอยดูแล</p>
+                    </div>
+                    <div class="sub-box">
+                        <h4>3. Field Control (FCS)</h4>
+                        <p><strong>Field Control System:</strong> นำฟังก์ชันการควบคุมส่วนใหญ่ลงไปรันอยู่ในอุปกรณ์หน้างาน (Smart field instruments) โดยตรงผ่าน Fieldbus interface</p>
+                    </div>
+                </div>
+
+                <div class="sub-box success-border" style="margin-top: 1rem;">
+                    <h4>เทคโนโลยีสมัยใหม่ในงานอุตสาหกรรม (IIoT, IO-Link, VR, Digital Twin - หน้า 7 ถึง 8)</h4>
+                    <ul>
+                        <li><strong>IIoT Sensor (2 ส่วนสำคัญ):</strong> (1) Connected devices (Sensor/Actuator) และ (2) Communication networks</li>
+                        <li><strong>คุณลักษณะของเซนเซอร์ที่ IIoT ต้องการ:</strong> ราคาถูก, ขนาดเล็ก, ไร้สาย (Wireless), กินไฟต่ำมาก, ทนทาน, มีความสามารถพิเศษคือ Self-identification, Self-validation, Self-diagnostic, Self-calibrating, Self-healing และทำ Data pre-processing ได้ (ข้อเสียของ IIoT: ความเสี่ยงด้าน Cybersecurity และเงินลงทุนเริ่มต้นสูง)</li>
+                        <li><strong>IO-Link:</strong> โปรโตคอลสื่อสารอนุกรมแบบจุดต่อจุด (Point-to-point) สำหรับเซนเซอร์และแอคชูเอเตอร์ ส่งข้อมูล 3 ประเภท คือ (1) Process data, (2) Service data, (3) Events</li>
+                        <li><strong>4 ขั้นตอนการทำงานของ IIoT:</strong> 1. Collect data ➔ 2. Interpret data (วิเคราะห์ร่วมกับผู้เชี่ยวชาญ SMEs) ➔ 3. Present actionable information ➔ 4. Take corrective action</li>
+                        <li><strong>Digital Twin:</strong> แบบจำลองดิจิทัลของระบบหรือเครื่องจักรจริง (ผสาน Physics-based model + Statistical model + Machine Learning) โดยรับข้อมูลจริงแบบ Real-time, ประวัติซ่อมบำรุง, CAD/FEA/FMEA เพื่อใช้ทำ Monitoring, Analysis, Simulation และ Optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Instrument Characteristics -->
+        <section id="sec-3" class="topic-section">
+            <div class="section-header">
+                <h2>03. Instrument Characteristics: Static & Dynamic Specifications (หน้า 9 ถึง 14)</h2>
+            </div>
+
+            <div class="card" data-tags="lo1 calc">
+                <div class="card-header">
+                    <h3>3.1 การแปลงหน่วยอนุพัทธ์ SI ให้อยู่ในรูปหน่วยฐาน (SI Base Units) และการจำแนกเครื่องมือวัด</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-calc">พาร์ทคำนวณหน่วย</span>
+                        <span class="badge badge-page">หน้า 9, 10</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="sub-box calc-border">
+                        <h4>การแตกหน่วย SI Derived Units เป็น SI Base Units (หน้า 9)</h4>
+                        <ul>
+                            <li><strong>Force (Newton, N):</strong> <span class="formula-code">F = m·g ➔ kg·m/s<sup>2</sup></span></li>
+                            <li><strong>Pressure (Pascal, Pa):</strong> <span class="formula-code">P = F/A = N/m<sup>2</sup> ➔ kg/(m·s<sup>2</sup>)</span></li>
+                            <li><strong>Energy / Work (Joule, J):</strong> <span class="formula-code">W = F·l = N·m ➔ kg·m<sup>2</sup>/s<sup>2</sup></span></li>
+                            <li><strong>Power (Watt, W):</strong> <span class="formula-code">P = W/t = J/s ➔ kg·m<sup>2</sup>/s<sup>3</sup></span></li>
+                            <li><strong>Electric Potential (Volt, V):</strong> <span class="formula-code">E = P/I = W/A ➔ kg·m<sup>2</sup>/(A·s<sup>3</sup>)</span></li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>การจำแนกชนิดของการวัดและเครื่องมือวัด (หน้า 10)</h4>
+                        <ul>
+                            <li><strong>Direct vs. Indirect Measurement:</strong> Direct คืออ่านค่าได้โดยตรงจากหน้าปัด (เช่น ใช้โวลต์มิเตอร์วัดแรงดัน) ส่วน Indirect คือคำนวณจากสูตรโดยใช้ค่าที่วัดได้ทางตรง (เช่น หาความต้านทานจาก R = V/I)</li>
+                            <li><strong>Passive vs. Active Instrument:</strong>
+                                <br><strong>Passive:</strong> ไม่ต้องใช้แหล่งจ่ายไฟภายนอก พลังงานมาจากตัวแปรที่วัดโดยตรง (เช่น เกจวัดความดันแบบเข็มกลไก)
+                                <br><strong>Active:</strong> ต้องใช้แหล่งจ่ายพลังงานภายนอก (เช่น ลูกลอยวัดระดับน้ำมันที่ต่อกับ Potentiometer)</li>
+                            <li><strong>Analog vs. Digital Instrument:</strong> Analog ให้เอาต์พุตต่อเนื่อง ส่วน Digital เปลี่ยนค่าเป็นขั้นๆ (Discrete steps)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ex-uncertainty" class="card" data-tags="lo2 calc exam">
+                <div class="card-header">
+                    <h3>3.2 คุณลักษณะทางสถิต (Static Characteristics) และโจทย์คำนวณ Error & Uncertainty</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo2">LO2: การประเมินสเปก</span>
+                        <span class="badge badge-calc">พาร์ทคำนวณ</span>
+                        <span class="badge badge-exam">🔥 ออกสอบคำนวณ</span>
+                        <span class="badge badge-page">หน้า 10, 11, 12</span>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="formula-box">
+                        <h4>1. สูตรคำนวณ Error, Accuracy และ Precision (หน้า 11)</h4>
+                        <ul>
+                            <li><strong>Absolute Error:</strong> <span class="formula-code">e<sub>i</sub> = x<sub>i</sub> - x<sub>T</sub></span> (เมื่อ x<sub>i</sub> = ค่าที่วัดได้, x<sub>T</sub> = ค่าจริง)</li>
+                            <li><strong>Relative Error (%):</strong> <span class="formula-code">E<sub>i</sub> = |(x<sub>i</sub> - x<sub>T</sub>) / x<sub>T</sub>| × 100%</span></li>
+                            <li><strong>Accuracy (%):</strong> <span class="formula-code">A<sub>i</sub> = [1 - |(x<sub>i</sub> - x<sub>T</sub>) / x<sub>T</sub>|] × 100% = 100 - E<sub>i</sub></span></li>
+                            <li><strong>Precision (%):</strong> <span class="formula-code">P<sub>i</sub> = [1 - |(x<sub>i</sub> - x̄) / x̄|] × 100%</span> (เมื่อ x̄ คือค่าเฉลี่ยของการวัดซ้ำ)</li>
+                        </ul>
+                    </div>
+                    <div class="formula-box">
+                        <h4>2. สูตรคำนวณ Uncertainty Type A & Type B (หน้า 12)</h4>
+                        <ul>
+                            <li><strong>Type A (จากสถิติการวัดซ้ำ n ครั้ง - Random Error):</strong>
+                                <br>1) ค่าเฉลี่ย: <span class="formula-code">μ = (Σx<sub>i</sub>) / n</span>
+                                <br>2) ส่วนเบี่ยงเบนมาตรฐานตัวอย่าง: <span class="formula-code">s = √[ Σ(x<sub>i</sub> - μ)<sup>2</sup> / (n - 1) ]</span>
+                                <br>3) ความไม่แน่นอนมาตรฐาน Type A: <span class="formula-code">u<sub>A</sub> = s / √n</span></li>
+                            <li><strong>Type B (จากแหล่งอื่นที่ไม่ใช่สถิติ - Systematic Error):</strong> ประเมินจากสเปกเครื่องมือ ใบสอบเทียบ Resolution หรือ Drift</li>
+                            <li><strong>Combined Uncertainty:</strong> <span class="formula-code">u<sub>c</sub> = √(u<sub>A</sub><sup>2</sup> + u<sub>B1</sub><sup>2</sup> + u<sub>B2</sub><sup>2</sup> + ...)</span> (ในชีทเขียนรูปกำลังสองรวมกัน)</li>
+                            <li><strong>Expanded Uncertainty:</strong> <span class="formula-code">U<sub>E</sub> = k · u<sub>c</sub></span> (เมื่อ k = Coverage factor)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="example-box">
+                        <div class="example-title">📌 โจทย์ตัวอย่าง (หน้า 11): Inaccuracy % Full Scale (%F.S.)</div>
+                        <p><strong>โจทย์:</strong> เกจวัดความดันช่วง 0 ถึง 10 bar มีสเปกความคลาดเคลื่อน ±1.0% F.S. จงหาค่าความคลาดเคลื่อนสูงสุด และเปอร์เซ็นต์ความคลาดเคลื่อนสัมพัทธ์เมื่อเกจอ่านค่าได้ 1.0 bar</p>
+                        <ul>
+                            <li><strong>Maximum Error:</strong> คิดจากค่าเต็มสเกล = 0.01 × 10 bar = <strong>±0.1 bar</strong> (เท่ากันทุกจุดบนสเกล)</li>
+                            <li><strong>Relative Error ที่จุดอ่านค่า 1.0 bar:</strong> = (0.1 / 1.0) × 100% = <strong>10%</strong></li>
+                            <li><em>ข้อคิดสำหรับการเลือกเครื่องมือ (LO2):</em> หากนำเครื่องมือที่มี Full scale กว้างเกินไปมาวัดค่าต่ำๆ จะทำให้เกิด % Relative error สูงมาก</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-title">📌 โจทย์ตัวอย่าง (หน้า 12): คำนวณ Type A Uncertainty</div>
+                        <p><strong>โจทย์:</strong> ทดสอบความแข็ง (HRA) 3 ครั้ง ได้ค่า 83.1, 84.0 และ 82.6 จงหาค่า Type A Standard Uncertainty (u<sub>A</sub>)</p>
+                        <ul>
+                            <li><strong>ขั้นที่ 1 หาค่าเฉลี่ย (μ):</strong> (83.1 + 84.0 + 82.6) / 3 = <strong>83.23 HRA</strong></li>
+                            <li><strong>ขั้นที่ 2 หาค่า s:</strong> √[ ((83.1 - 83.23)<sup>2</sup> + (84.0 - 83.23)<sup>2</sup> + (82.6 - 83.23)<sup>2</sup>) / (3 - 1) ] = <strong>0.71 HRA</strong></li>
+                            <li><strong>ขั้นที่ 3 หาค่า u<sub>A</sub>:</strong> u<sub>A</sub> = s / √n = 0.71 / √3 = <strong>0.41 HRA</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ex-drift" class="card" data-tags="lo2 calc exam">
+                <div class="card-header">
+                    <h3>3.3 Sensitivity, Zero Drift, Sensitivity Drift, Tolerance, Range & Span</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo2">LO2</span>
+                        <span class="badge badge-calc">พาร์ทคำนวณ</span>
+                        <span class="badge badge-exam">🔥 โจทย์คำนวณยอดฮิต</span>
+                        <span class="badge badge-page">หน้า 13</span>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="sub-box">
+                        <h4>Sensitivity (ความไว)</h4>
+                        <p>อัตราส่วนการเปลี่ยนแปลงของเอาต์พุตต่ออินพุต: <span class="formula-code">S = ΔY / ΔX</span> (คือความชัน m ของกราฟ Input-Output)</p>
+                    </div>
+                    <div class="sub-box lo2-border">
+                        <h4>Zero Drift vs. Sensitivity Drift</h4>
+                        <p><strong>Zero Drift (Bias):</strong> จุดศูนย์เลื่อนขึ้นหรือลงทั้งเส้นขนานเดิมเมื่ออุณหภูมิแวดล้อมเปลี่ยน (ค่าจุดตัดแกนตั้ง c เปลี่ยน)<br><strong>Sensitivity Drift:</strong> ความชันของกราฟ (m) เปลี่ยนไปเมื่ออุณหภูมิแวดล้อมเปลี่ยน</p>
+                    </div>
+                    <div class="sub-box">
+                        <h4>Tolerance, Range & Span</h4>
+                        <p><strong>Tolerance:</strong> ขอบเขตความคลาดเคลื่อนสูงสุดที่ยอมรับได้ (เช่น R = 100 Ω ±5% คือ 95 ถึง 105 Ω)<br><strong>Range:</strong> ช่วงต่ำสุดถึงสูงสุด (เช่น -20 ถึง 100 °C)<br><strong>Span:</strong> ผลต่าง ค่าสูงสุด ลบ ค่าต่ำสุด (100 - (-20) = 120 °C)</p>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">📌 โจทย์ตัวอย่างสำคัญ (หน้า 13): คำนวณ Zero Drift และ Sensitivity Drift ของตาชั่งสปริง</div>
+                    <p><strong>โจทย์:</strong> ตาชั่งสปริงถูกสอบเทียบที่อุณหภูมิ 20 °C ได้ระยะยืดตามน้ำหนัก (0, 1, 2, 3 kg) เท่ากับ (0, 20, 40, 60 mm) เมื่อนำไปใช้งานที่อุณหภูมิ 30 °C วัดระยะยืดที่น้ำหนัก (0, 1, 2, 3 kg) ได้เท่ากับ (5, 27, 49, 71 mm) จงหา Zero drift และ Sensitivity drift ต่อ °C</p>
+                    <ul>
+                        <li><strong>วิเคราะห์สมการเส้นตรง y = mx + c (อุณหภูมิเปลี่ยน ΔT = 30 - 20 = 10 °C):</strong></li>
+                        <li><strong>ที่ 20 °C:</strong> เมื่อ Load x = 0 kg ได้จุดตัดแกนตั้ง <strong>c<sub>20</sub> = 0 mm</strong>, ความชัน <strong>m<sub>20</sub></strong> = (60 - 40) / (3 - 2) = <strong>20 mm/kg</strong></li>
+                        <li><strong>ที่ 30 °C:</strong> เมื่อ Load x = 0 kg ได้จุดตัดแกนตั้ง <strong>c<sub>30</sub> = 5 mm</strong>, ความชัน <strong>m<sub>30</sub></strong> = (71 - 49) / (3 - 2) = <strong>22 mm/kg</strong></li>
+                        <li><strong>คำนวณ Zero Drift ต่อ °C:</strong> (c<sub>30</sub> - c<sub>20</sub>) / ΔT = (5 - 0) / 10 = <strong>0.5 mm/°C</strong></li>
+                        <li><strong>คำนวณ Sensitivity Drift ต่อ °C:</strong> (m<sub>30</sub> - m<sub>20</sub>) / ΔT = (22 - 20) / 10 = <strong>0.2 (mm/kg)/°C</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" data-tags="lo1 lo2 calc exam">
+                <div class="card-header">
+                    <h3>3.4 คุณลักษณะทางพลวัต (Dynamic Characteristics): 0th, 1st, 2nd Order Instruments</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-lo2">LO2</span>
+                        <span class="badge badge-calc">พาร์ทคำนวณ</span>
+                        <span class="badge badge-page">หน้า 14</span>
+                    </div>
+                </div>
+                <p>อธิบายพฤติกรรมของเครื่องมือวัดตั้งแต่เวลาที่ค่าอินพุตเปลี่ยนไป จนกระทั่งเอาต์พุตเข้าสู่ค่าคงที่ใหม่ (Steady-state value):</p>
+                <div class="grid-2">
+                    <div class="sub-box">
+                        <h4>4 พารามิเตอร์เชิงเวลาที่ต้องจำ</h4>
+                        <ol>
+                            <li><strong>Time Constant (τ):</strong> เวลาที่เอาต์พุตของระบบอันดับที่ 1 (First-order) เปลี่ยนแปลงไปได้ <strong>63.2%</strong> ของการเปลี่ยนแปลงทั้งหมด
+                                <br><em>ตัวอย่างในชีท:</em> อุณหภูมิเปลี่ยนจาก 20 °C ไป 100 °C (เปลี่ยนไป 80 °C) ที่เวลา t = τ เครื่องมือจะอ่านค่าได้ = 20 + 0.632(80) = <strong>70.56 °C</strong></li>
+                            <li><strong>Rise Time (t<sub>r</sub>):</strong> เวลาที่เอาต์พุตไต่ระดับขึ้นสู่ค่าคงที่ใหม่ (นิยมคิดช่วง 10% ถึง 90%)</li>
+                            <li><strong>Settling Time (t<sub>s</sub>):</strong> เวลาที่เอาต์พุตเข้าสู่และคงอยู่ในแถบความคลาดเคลื่อนรอบค่า Steady-state</li>
+                            <li><strong>Dead Time (t<sub>d</sub>):</strong> เวลาหน่วงตั้งแต่สัญญาณควบคุมออกคำสั่ง จนกระทั่งตัวแปรกระบวนการ (PV) เริ่มขยับตอบสนอง</li>
+                        </ol>
+                    </div>
+                    <div class="sub-box lo2-border">
+                        <h4>อันดับของเครื่องมือวัด (Instrument Orders)</h4>
+                        <ul>
+                            <li><strong>Zero-Order Instrument:</strong> <span class="formula-code">q<sub>o</sub> = K·q<sub>i</sub></span> เอาต์พุตแปรผันตรงกับอินพุตทันทีโดยไม่มีการหน่วงเวลา (No dynamic lag)</li>
+                            <li><strong>First-Order Instrument:</strong> <span class="formula-code">a<sub>1</sub>(dq<sub>o</sub>/dt) + a<sub>0</sub>q<sub>o</sub> = b<sub>0</sub>q<sub>i</sub></span> ตอบสนองแบบ Exponential เช่น เทอร์โมมิเตอร์ (ยิ่ง τ น้อย ยิ่งตอบสนองเร็ว)</li>
+                            <li><strong>Second-Order Instrument:</strong> <span class="formula-code">a<sub>2</sub>(d<sup>2</sup>q<sub>o</sub>/dt<sup>2</sup>) + a<sub>1</sub>(dq<sub>o</sub>/dt) + a<sub>0</sub>q<sub>o</sub> = b<sub>0</sub>q<sub>i</sub></span>
+                                <br>มี 3 พารามิเตอร์หลัก: Static sensitivity <span class="formula-code">K = b<sub>0</sub>/a<sub>0</sub></span>, Natural frequency <span class="formula-code">ω<sub>n</sub> = √(a<sub>0</sub>/a<sub>2</sub>)</span>, และ Damping ratio <span class="formula-code">ζ = (a<sub>1</sub>ω<sub>n</sub>)/(2a<sub>0</sub>)</span>
+                                <br>• <strong>Undamped (ζ = 0):</strong> แกว่งไม่หยุด
+                                <br>• <strong>Underdamped (0 &lt; ζ &lt; 1):</strong> พุ่งเลยค่าจริง (Overshoot) แล้วแกว่งเข้าสู่สมดุล (นิยมออกแบบที่ ζ ≈ 0.707)
+                                <br>• <strong>Critically Damped (ζ = 1):</strong> เข้าสู่ค่าจริงเร็วที่สุดโดยไม่มีการแกว่งเลย (จุดวิกฤต)
+                                <br>• <strong>Overdamped (ζ &gt; 1):</strong> หน่วงมาก ตอบสนองช้าอืดอาด</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Temperature Measurement -->
+        <section id="sec-4" class="topic-section">
+            <div class="section-header">
+                <h2>04. Temperature Measurements: หลักการทำงาน คำนวณ และการเลือกใช้ (หน้า 15 ถึง 24)</h2>
+            </div>
+
+            <div class="card" data-tags="lo1">
+                <div class="card-header">
+                    <h3>4.1 พื้นฐานอุณหภูมิ กฎข้อที่ศูนย์ของเทอร์โมไดนามิกส์ และ Dry-Block Calibrator</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-page">หน้า 15, 16</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="sub-box">
+                        <h4>นิยามและสเกลอุณหภูมิ</h4>
+                        <ul>
+                            <li><strong>Zeroth Law of Thermodynamics:</strong> หากวัตถุ A สมดุลความร้อนกับ C และ B สมดุลความร้อนกับ C แล้ว A และ B จะสมดุลความร้อนซึ่งกันและกัน (มีอุณหภูมิเท่ากัน)</li>
+                            <li><strong>จุดอ้างอิงสำคัญ:</strong> ศูนย์สัมบูรณ์ (Absolute zero) = 0 K (-273.15 °C), จุดเยือกแข็งน้ำ = 0 °C, <strong>จุดสามสถานะของน้ำ (Triple point) = 273.16 K (0.01 °C)</strong></li>
+                            <li><strong>การเปลี่ยนนิยามเคลวิน (ปี 2019):</strong> อ้างอิงจากค่าคงที่โบลต์ซมันน์ (Boltzmann constant, k = 1.380649 × 10<sup>-23</sup> J/K)</li>
+                            <li><strong>สูตรแปลงหน่วย:</strong> <span class="formula-code">T(K) = T(°C) + 273.15</span> และ <span class="formula-code">T(°F) = (9/5)T(°C) + 32</span></li>
+                        </ul>
+                    </div>
+                    <div class="sub-box">
+                        <h4>มาตรฐาน ITS-90 และ Dry-Block Calibrator</h4>
+                        <ul>
+                            <li><strong>Primary Standard:</strong> สเกลอุณหภูมิสากล <strong>ITS-90</strong> ใช้ Standard Platinum Resistance Thermometer (SPRT) ร่วมกับ Fixed-point cells</li>
+                            <li><strong>Secondary Standard:</strong> PRT (-259.34 ถึง 630.74 °C) และ Pt-10%Rh/Pt Thermocouple (630.74 ถึง 1064.43 °C)</li>
+                            <li><strong>Dry-Block Calibrator:</strong> เครื่องสอบเทียบแบบพกพาที่ให้ความร้อนหรือความเย็นแก่แท่งโลหะ (Metal block) ไปยังอุณหภูมิที่กำหนด ใช้สอบเทียบ RTD, Thermocouple, Thermometer โดยไม่ต้องใช้ของเหลว (เปรียบเทียบค่าของ DUT/IUT กับหัววัดอ้างอิง Reference PRT)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-tags="lo1 lo2">
+                <div class="card-header">
+                    <h3>4.2 เครื่องมือวัดอุณหภูมิแบบอาศัยการขยายตัวทางความร้อน (Thermal Expansion Methods)</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1: หลักการทำงาน</span>
+                        <span class="badge badge-lo2">LO2: การเลือกใช้งาน</span>
+                        <span class="badge badge-page">หน้า 17</span>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="sub-box">
+                        <h4>1. Bimetallic Thermometer</h4>
+                        <p>ใช้โลหะ 2 ชนิดที่มีสัมประสิทธิ์การขยายตัวเชิงเส้นต่างกันประกบติดกัน เมื่อร้อนขึ้นจะ<strong>โค้งงอไปทางโลหะที่ขยายตัวน้อยกว่า</strong> ใช้ขับเข็มชี้หรือทำสวิตช์ Thermostat ในเตารีด<br><strong>ข้อดี:</strong> โครงสร้างง่าย ไม่ใช้ไฟเลี้ยง เหมาะกับดูค่าหน้างาน (Local indication)</p>
+                    </div>
+                    <div class="sub-box lo2-border">
+                        <h4>2. Liquid-in-Glass (3 ระยะจุ่ม)</h4>
+                        <p>ของเหลวในกระเปาะขยายตัวดันขึ้นหลอดแก้วแคปปิลลารี แบ่งเป็น 3 แบบตามการจุ่ม:<br>1) <strong>Partial immersion:</strong> จุ่มถึงขีดที่กำหนด (สะดวกแต่แม่นยำน้อยกว่า)<br>2) <strong>Total immersion:</strong> จุ่มถึงยอดลำของเหลวที่อ่านค่า (ดีกว่าแบบ Partial)<br>3) <strong>Complete immersion:</strong> จุ่มทั้งอันลงไป (แม่นยำที่สุดแต่ไม่สะดวกในการใช้งานจริง)</p>
+                    </div>
+                    <div class="sub-box">
+                        <h4>3. Filled Thermal System</h4>
+                        <p>ระบบปิดประกอบด้วย Sensing bulb, Capillary tube และ Pressure element (เช่น Bourdon tube) อาศัยการขยายตัวของของเหลว ความดันไอ หรือกฎของก๊าซ (<span class="formula-code">PV = nRT</span>) ไปดันกลไกเข็มชี้</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ex-tc-rtd" class="card" data-tags="lo1 lo2 calc exam">
+                <div class="card-header">
+                    <h3>4.3 Thermocouple (TC): หลักการ กฎ 3 ข้อ การชดเชยจุดอ้างอิง และโจทย์คำนวณ</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-lo2">LO2</span>
+                        <span class="badge badge-calc">พาร์ทคำนวณ</span>
+                        <span class="badge badge-exam">🔥 ออกสอบทั้งทฤษฎีและคำนวณ</span>
+                        <span class="badge badge-page">หน้า 18, 19, 20</span>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="sub-box">
+                        <h4>หลักการและกฎพื้นฐาน 3 ข้อของเทอร์โมคัปเปิล</h4>
+                        <ul>
+                            <li><strong>Seebeck Effect:</strong> เมื่อโลหะต่างชนิดกัน 2 ชนิดต่อกันเป็นวงจรและจุดต่อทั้งสองมีอุณหภูมิต่างกัน จะเกิดแรงเคลื่อนไฟฟ้าความร้อน (Thermoelectric EMF): <span class="formula-code">e<sub>ab</sub> = α·ΔT</span> (ยิ่งโลหะอยู่ห่างกันใน Seebeck series ยิ่งให้ EMF สูง)</li>
+                            <li><strong>Peltier Effect:</strong> ปรากฏการณ์ย้อนกลับ เมื่อจ่ายกระแสไฟฟ้าไหลผ่านรอยต่อโลหะต่างชนิด รอยต่อด้านหนึ่งจะดูดความร้อนและอีกด้านจะคายความร้อน</li>
+                            <li><strong>กฎ 3 ข้อในการใช้งานจริง (Practical Rules):</strong>
+                                <br>1) <strong>Law of Homogeneous Circuit:</strong> โลหะเนื้อเดียวกันชนิดเดียว ไม่สามารถสร้างกระแสไฟฟ้าจากความต่างอุณหภูมิเพียงอย่างเดียวได้
+                                <br>2) <strong>Law of Intermediate Materials:</strong> สามารถแทรกโลหะชนิดที่ 3 (เช่น สายมิเตอร์ทองแดง) เข้าไปในวงจรได้โดยไม่ทำให้ค่า EMF รวมเปลี่ยน <strong>ตราบใดที่จุดต่อของโลหะที่เพิ่มเข้ามามีอุณหภูมิเท่ากัน</strong>
+                                <br>3) <strong>Law of Intermediate Temperatures:</strong> ผลรวมพีชคณิตของแรงดัน EMF ที่วัดเทียบกับจุดอ้างอิง <span class="formula-code">V = E(T<sub>sense</sub>) - E(T<sub>ref</sub>)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-box lo2-border">
+                        <h4>ชนิดของ Thermocouple และการเลือกหัววัด (Tip Styles)</h4>
+                        <ul>
+                            <li><strong>Type J (Iron-Constantan):</strong> -210 ถึง 760 °C ใช้ได้ทั้งบรรยากาศ Oxidizing, Reducing และสุญญากาศ</li>
+                            <li><strong>Type K (Chromel-Alumel):</strong> -270 ถึง 1372 °C นิยมที่สุดในอุตสาหกรรม ใช้ในบรรยากาศ Oxidizing</li>
+                            <li><strong>Type T (Copper-Constantan):</strong> -270 ถึง 400 °C ทนความชื้นและงานอุณหภูมิติดลบได้ดี</li>
+                            <li><strong>Type E (Chromel-Constantan):</strong> -270 ถึง 1000 °C ให้ค่าแรงดัน EMF ต่อองศาสูงที่สุด</li>
+                            <li><strong>Type R / S (Pt-Rh / Pt):</strong> -50 ถึง 1768 °C วัดอุณหภูมิสูงจัด แม่นยำสูง แต่ราคาแพงที่สุด</li>
+                            <li><strong>การเลือกหัววัด 3 แบบ (หน้า 19):</strong>
+                                <br>• <strong>Grounded:</strong> เชื่อมติดปลอก ตอบสนองเร็ว ป้องกันเชิงกลดี แต่เสี่ยงเกิด Ground loop
+                                <br>• <strong>Ungrounded:</strong> แยกฉนวนจากปลอก ตอบสนองปานกลาง <strong>กันสัญญาณรบกวนดีที่สุด เหมาะกับ PLC</strong>
+                                <br>• <strong>Exposed:</strong> เปลือยหัววัด <strong>ตอบสนองเร็วที่สุด</strong> แต่เปราะบาง เหมาะกับวัดก๊าซในห้อง Lab</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <div class="example-title">📌 รวมโจทย์คำนวณ Thermocouple และ Cold Junction Compensation (หน้า 19 ถึง 20)</div>
+                    <ul>
+                        <li><strong>โจทย์ข้อ 1 (หาแรงดันที่วัดได้):</strong> ใช้ Thermocouple Type K วัดอุณหภูมิ 400 °C โดยมีจุดอ้างอิง (Reference junction) อยู่ที่ 25 °C กำหนดตารางอ้างอิง 0 °C คือ V(25 °C) = 1.000 mV และ V(400 °C) = 16.397 mV
+                            <br>➔ <strong>วิธีทำ:</strong> <span class="formula-code">V = V(T<sub>m</sub>) - V(T<sub>ref</sub>) = 16.397 - 1.000 = 15.397 mV</span></li>
+                        <li><strong>โจทย์ข้อ 2 (หาช่วงอุณหภูมิจากแรงดันโวลต์มิเตอร์):</strong> วงจร Type K มีจุดอ้างอิง T<sub>1</sub> = 25 °C (V = 1 mV) ถ้าโวลต์มิเตอร์อ่านค่า V ได้ตั้งแต่ 0 mV ถึง 5 mV จงหาช่วงอุณหภูมิ T ที่วัดได้
+                            <br>➔ <strong>วิธีทำ:</strong> จาก <span class="formula-code">V = V<sub>T</sub> - V<sub>T1</sub> ➔ V<sub>T</sub> = V + V<sub>T1</sub></span>
+                            <br>• ที่ V = 0 mV: V<sub>T</sub> = 0 + 1 = 1 mV ➔ เปิดตารางได้ <strong>T<sub>min</sub> ≈ 25 °C</strong>
+                            <br>• ที่ V = 5 mV: V<sub>T</sub> = 5 + 1 = 6 mV ➔ เปิดตารางได้ <strong>T<sub>max</sub> ≈ 150 °C</strong></li>
+                        <li><strong>โจทย์ข้อ 3 (การสอบเทียบ Zero/Span เมื่อมีสาย Extension Wire):</strong> สอบเทียบย่าน 0 ถึง 500 °C (เอาต์พุต 4 ถึง 20 mA) อุณหภูมิห้อง (แหล่งจ่าย) T<sub>A</sub> = 30 °C (1.20 mV), อุณหภูมิขั้วเครื่องวัด T<sub>R</sub> = 50 °C (2.02 mV), และ V(500 °C) = 20.65 mV
+                            <br>➔ แรงดันที่เกิดในสายต่อพ่วง (Extension wire): <span class="formula-code">V<sub>ext</sub> = V(30 °C) - V(50 °C) = 1.20 - 2.02 = -0.82 mV</span>
+                            <br>➔ <strong>การปรับ Zero (จำลองวัด 0 °C):</strong> เครื่องวัดต้องได้รับแรงดัน = 0.0 - 2.02 = -2.02 mV ดังนั้นแหล่งจ่ายต้องจ่ายค่า x โดย <span class="formula-code">x + (-0.82) = -2.02 ➔ x = -1.20 mV</span>
+                            <br>➔ <strong>การปรับ Span (จำลองวัด 500 °C):</strong> เครื่องวัดต้องได้รับแรงดัน = 20.65 - 2.02 = 18.63 mV ดังนั้นแหล่งจ่ายต้องจ่ายค่า x โดย <span class="formula-code">x + (-0.82) = 18.63 ➔ x = 19.45 mV</span>
+                            <br>➔ <em>กรณีเครื่องมี Automatic Cold-Junction Compensation (ที่ 25 °C = 1.00 mV):</em> ปรับ Zero ป้อน <strong>-1.00 mV</strong> และปรับ Span ป้อน 20.65 - 1.00 = <strong>19.65 mV</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" data-tags="lo1 lo2 calc exam">
+                <div class="card-header">
+                    <h3>4.4 RTD, Thermistor และ Non-Contact Pyrometer</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-lo2">LO2</span>
+                        <span class="badge badge-calc">พาร์ทคำนวณ</span>
+                        <span class="badge badge-exam">🔥 ออกสอบเปรียบเทียบสาย RTD</span>
+                        <span class="badge badge-page">หน้า 20, 21, 22, 23, 24</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="sub-box calc-border">
+                        <h4>1. Resistance Thermometer (RTD) และการต่อสาย 2, 3, 4 เส้น</h4>
+                        <ul>
+                            <li><strong>สมการ RTD:</strong> <span class="formula-code">R<sub>t</sub> = R<sub>0</sub>(1 + α·t)</span> โดย Pt100 มีค่า R<sub>0</sub> = 100 Ω ที่ 0 °C (Pt50 มี R<sub>0</sub> = 50 Ω)</li>
+                            <li><strong>โจทย์ตัวอย่างในชีท (หน้า 21):</strong> ใช้ Pt100 (α = 0.00385 Ω/Ω/°C) วัดวัสดุได้ความต้านทาน 109.625 Ω จงหาอุณหภูมิ
+                                <br>➔ <span class="formula-code">109.625 = 100(1 + 0.00385·T) ➔ T = 9.625 / 0.385 = 25 °C</span></li>
+                            <li><strong>เปรียบเทียบการต่อสาย RTD (จุดออกสอบยอดฮิต):</strong>
+                                <br>• <strong>2-Wire:</strong> ง่ายที่สุด แต่ความต้านทานของสายไฟ 2 เส้น (<span class="formula-code">r<sub>1</sub> + r<sub>2</sub></span>) ถูกรวมเข้ากับค่า RTD โดยตรง ทำให้เกิดความคลาดเคลื่อนสูงเมื่อเดินสายยาว
+                                <br>• <strong>3-Wire:</strong> นิยมที่สุดในงานอุตสาหกรรม เพราะแยกสายไฟไปอยู่คนละแขนของวงจรบริดจ์ (<span class="formula-code">R<sub>3</sub> + A = RTD + C</span>) ช่วยหักล้างความต้านทานสายไฟเมื่อสายมีขนาดและยาวเท่ากัน
+                                <br>• <strong>4-Wire:</strong> แม่นยำที่สุด แยกสายจ่ายกระแสไฟฟ้าออกจากสายวัดแรงดัน ทำให้ความต้านทานของสายไฟไม่มีผลต่อค่าที่วัดได้เลย</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-box lo2-border">
+                        <h4>2. Thermistor, HART Protocol และ Pyrometer</h4>
+                        <ul>
+                            <li><strong>Thermistor (สารกึ่งตัวนำ):</strong> ความต้านทานเปลี่ยนตามอุณหภูมิอย่างไม่เป็นเชิงเส้น (3 ถึง 5% ต่อ °C)
+                                <br>• <strong>NTC:</strong> อุณหภูมิสูงขึ้น ความต้านทานลดลง (<span class="formula-code">R<sub>T</sub> = R<sub>0</sub>·exp[B(1/T - 1/T<sub>0</sub>)]</span>) นิยมใช้วัดแอร์และควบคุมอุณหภูมิอัตโนมัติในช่วง -55 ถึง 150 °C
+                                <br>• <strong>PTC:</strong> อุณหภูมิสูงขึ้น ความต้านทานเพิ่มขึ้น</li>
+                            <li><strong>HART Protocol:</strong> ส่งสัญญาณ Digital ซ้อนทับบนสัญญาณ Analog 4 ถึง 20 mA ทำให้ใช้งานได้ทั้งสองระบบพร้อมกัน</li>
+                            <li><strong>Pyrometer & Thermal Camera (Non-Contact - หน้า 23):</strong>
+                                <br>ตรวจจับรังสีความร้อน (Thermal radiation) ปัจจัยสำคัญที่มีผลต่อการวัดและการเลือกใช้ ได้แก่:
+                                <br>1) <strong>Field of View (FOV) & Distance-to-Spot (D:S) Ratio:</strong> อัตราส่วนระยะห่างต่อขนาดพื้นที่จุดวัด (ยิ่งค่ามาก ยิ่งวัดจุดเล็กจากระยะไกลได้)
+                                <br>2) <strong>Emissivity (ε):</strong> ความสามารถในการแผ่รังสีเทียบกับวัตถุดำ (Blackbody มี ε = 1) วัตถุจริงต้องมีการปรับชดเชย <strong>Emissivity Adjustment</strong> และสอบเทียบเครื่องด้วย <strong>Blackbody radiation source</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Signal Conditioning & Noise Reduction -->
+        <section id="sec-5" class="topic-section">
+            <div class="section-header">
+                <h2>05. Signal Conditioning, Bridge Circuits, Protection & Noise Reduction (หน้า 25 ถึง 31)</h2>
+            </div>
+
+            <div id="ex-bridge" class="card" data-tags="lo1 calc exam">
+                <div class="card-header">
+                    <h3>5.1 วงจร Op-Amp 11 รูปแบบ, Instrumentation Amplifier และ Wheatstone Bridge</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-calc">พาร์ทคำนวณ</span>
+                        <span class="badge badge-exam">🔥 ออกสอบคำนวณวงจร</span>
+                        <span class="badge badge-page">หน้า 25, 26, 27</span>
+                    </div>
+                </div>
+                <p><strong>คุณสมบัติของ Op-Amp ในอุดมคติ:</strong> อัตราขยาย (Gain) เป็นอนันต์, <strong>ความต้านทานขาเข้า (Input Impedance) เป็นอนันต์</strong> (ไม่ดึงกระแสจากเซนเซอร์), และ <strong>ความต้านทานขาออก (Output Impedance) เป็นศูนย์</strong></p>
+
+                <div class="grid-2">
+                    <div class="formula-box">
+                        <h4>สรุปสูตรวงจร Op-Amp ที่ต้องจำ (หน้า 25 ถึง 26)</h4>
+                        <ol>
+                            <li><strong>Non-inverting Amp:</strong> <span class="formula-code">V<sub>out</sub> = (1 + R<sub>2</sub>/R<sub>1</sub>)V<sub>in</sub></span> (เฟสเหมือนอินพุต)</li>
+                            <li><strong>Inverting Amp:</strong> <span class="formula-code">V<sub>out</sub> = -(R<sub>2</sub>/R<sub>1</sub>)V<sub>in</sub></span> (กลับขั้วสัญญาณ)</li>
+                            <li><strong>Voltage Follower:</strong> <span class="formula-code">V<sub>out</sub> = V<sub>in</sub></span> (เน้น Input impedance สูง, Output impedance ต่ำ)</li>
+                            <li><strong>Voltage Comparator:</strong> เปรียบเทียบแรงดัน 2 ขา แล้วอิ่มตัวที่ ±V<sub>sat</sub> (ใช้ร่วมกับบริดจ์และเทอร์มิสเตอร์เพื่อสั่งเปิด/ปิดทรานซิสเตอร์และรีเลย์)</li>
+                            <li><strong>Summing Amp:</strong> <span class="formula-code">V<sub>out</sub> = -(V<sub>1</sub>·R<sub>f</sub>/R<sub>1</sub> + V<sub>2</sub>·R<sub>f</sub>/R<sub>2</sub> + ...)</span></li>
+                            <li><strong>Differential Amp:</strong> <span class="formula-code">V<sub>out</sub> = (R<sub>2</sub>/R<sub>1</sub>)(V<sub>2</sub> - V<sub>1</sub>)</span></li>
+                            <li><strong>Integrating / Differentiating Amp:</strong> <span class="formula-code">V<sub>out</sub> = -(1/RC)∫V<sub>in</sub>dt</span> และ <span class="formula-code">V<sub>out</sub> = -RC(dV<sub>in</sub>/dt)</span></li>
+                            <li><strong>I-to-V / V-to-I / Logarithmic Amp:</strong> <span class="formula-code">V<sub>out</sub> = -I<sub>in</sub>R</span>, <span class="formula-code">I<sub>L</sub> = V<sub>in</sub>/R</span>, <span class="formula-code">V<sub>out</sub> = k·ln(V<sub>in</sub>)</span></li>
+                        </ol>
+                    </div>
+
+                    <div class="formula-box">
+                        <h4>Instrumentation Amp & Wheatstone Bridge (หน้า 27)</h4>
+                        <ul>
+                            <li><strong>Instrumentation Amplifier:</strong> วงจรขยายผลต่างความแม่นยำสูง มี Input Impedance สูง (~300 MΩ) และมีค่า <strong>CMRR = A<sub>d</sub> / A<sub>c</sub> สูง (>100 dB)</strong> เพื่อขยายสัญญาณผลต่างขนาดเล็กพร้อมตัดสัญญาณรบกวนแบบ Common-mode</li>
+                            <li><strong>Wheatstone Bridge สมดุล (V<sub>o</sub> = 0):</strong> <span class="formula-code">R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>4</sub></span></li>
+                            <li><strong>Wheatstone Bridge ไม่สมดุล:</strong> <span class="formula-code">V<sub>o</sub> = V<sub>s</sub> [ R<sub>1</sub>/(R<sub>1</sub>+R<sub>2</sub>) - R<sub>3</sub>/(R<sub>3</sub>+R<sub>4</sub>) ]</span></li>
+                            <li><strong>เมื่อ R<sub>1</sub> เปลี่ยนไปเล็กน้อย (δR<sub>1</sub>):</strong> ตามสูตรในชีทอาจารย์ <span class="formula-code">δV<sub>o</sub> ≈ [ δR<sub>1</sub> / (R<sub>1</sub> + R<sub>2</sub>) ] · V<sub>s</sub></span></li>
+                            <li><strong>การชดเชยอุณหภูมิของ Strain Gauge บนบริดจ์:</strong>
+                                <br>1) <strong>Dummy gauge:</strong> ติดเกจหลอกในแขนข้างเคียงให้อยู่ในอุณหภูมิเดียวกันแต่ไม่รับแรงดึง/อัด
+                                <br>2) <strong>Four active arm bridge:</strong> ใช้เกจ 4 ตัว (2 ตัวรับแรงดึง R เพิ่ม, 2 ตัวรับแรงอัด R ลด) ช่วยชดเชยอุณหภูมิและเพิ่มความไวในการวัด</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="example-box">
+                        <div class="example-title">📌 โจทย์ตัวอย่าง (หน้า 26): ออกแบบ Differential Amp สำหรับ Thermocouple</div>
+                        <p><strong>โจทย์:</strong> ผลต่างอุณหภูมิ 10 °C ของเทอร์โมคัปเปิลสร้างผลต่างแรงดัน V<sub>2</sub> - V<sub>1</sub> = 530 µV หากต้องการขยายให้ได้เอาต์พุต V<sub>out</sub> = 10 mV จงเลือกค่า R<sub>1</sub> และ R<sub>2</sub></p>
+                        <ul>
+                            <li>จากสูตร <span class="formula-code">V<sub>out</sub> = (R<sub>2</sub>/R<sub>1</sub>)(V<sub>2</sub> - V<sub>1</sub>)</span></li>
+                            <li>อัตราส่วนความต้านทาน: <span class="formula-code">R<sub>2</sub>/R<sub>1</sub> = (10 × 10<sup>-3</sup>) / (530 × 10<sup>-6</sup>) = 18.87 ≈ 18.9</span></li>
+                            <li>หากเลือก <strong>R<sub>1</sub> = 10 kΩ</strong> จะได้ <strong>R<sub>2</sub> = 189 kΩ</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-title">📌 โจทย์ตัวอย่าง (หน้า 27): คำนวณแรงดันเอาต์พุต Wheatstone Bridge กับ Pt100</div>
+                        <p><strong>โจทย์:</strong> นำ Pt100 (R<sub>0</sub> = 100 Ω ที่ 0 °C, α = 0.0039 /K) ต่อในแขนหนึ่งของบริดจ์ที่มีแขนอื่นเป็น 100 Ω ทั้งหมด และใช้แหล่งจ่าย V<sub>s</sub> = 6.0 V จงหาแรงดันเอาต์พุตที่เปลี่ยนไปต่อการเปลี่ยนแปลงอุณหภูมิ 1 K</p>
+                        <ul>
+                            <li>การเปลี่ยนแปลงความต้านทานต่อ 1 K: <span class="formula-code">ΔR = R<sub>0</sub>·α·ΔT = 100 × 0.0039 × 1 = 0.39 Ω</span></li>
+                            <li>แทนค่าในสูตรของชีท: <span class="formula-code">δV<sub>o</sub> = [ 0.39 / (100 + 100) ] × 6.0 = 2.34 / 200 = 0.0117 V/K = 11.7 mV/K</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-tags="lo1 lo2 exam">
+                <div class="card-header">
+                    <h3>5.2 การป้องกันวงจร (Protection), ตัวกรองความถี่ (Filtering) และการลดสัญญาณรบกวน (Noise Reduction)</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-lo2">LO2</span>
+                        <span class="badge badge-exam">🔥 ออกสอบหลักการลด Noise</span>
+                        <span class="badge badge-page">หน้า 28, 29, 30, 31</span>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="sub-box">
+                        <h4>1. วงจรป้องกัน (Protection - หน้า 28)</h4>
+                        <ul>
+                            <li><strong>Series resistor:</strong> จำกัดกระแสไฟฟ้า</li>
+                            <li><strong>Fuse:</strong> ตัดวงจรเมื่อกระแสเกิน</li>
+                            <li><strong>Zener diode:</strong> ทำงานในช่วง <strong>Reverse-breakdown region</strong> (เมื่อ V<sub>s</sub> &gt; V<sub>z</sub>) เพื่อรักษาระดับแรงดันให้คงที่ ป้องกันแรงดันเกินและต่อขั้วผิด</li>
+                            <li><strong>Optoisolator:</strong> ใช้แสงอินฟราเรดจาก LED ส่งไปหา Phototransistor / Darlington / Triac เพื่อแยกวงจรทางไฟฟ้าออกจากกัน</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-box calc-border">
+                        <h4>2. Filtering & Intrinsic Noise (หน้า 28 ถึง 29)</h4>
+                        <ul>
+                            <li><strong>Attenuation (dB):</strong> <span class="formula-code">dB = 10·log(P<sub>out</sub>/P<sub>in</sub>) = 20·log(V<sub>out</sub>/V<sub>in</sub>)</span> (ที่จุด Cutoff frequency มีอัตราส่วนแรงดัน 0.707 หรือ <strong>-3 dB</strong>)</li>
+                            <li><strong>Passive vs. Active Filter:</strong> Passive ใช้เฉพาะ R, L, C ส่วน Active มี Op-Amp ร่วมด้วย</li>
+                            <li><strong>สัญญาณรบกวนภายใน 4 ชนิด (Intrinsic Noise):</strong>
+                                <br>1) <strong>Thermal (Johnson) noise:</strong> จากความร้อนในตัวต้านทาน <span class="formula-code">V<sub>T</sub> = √(4kTBR)</span>
+                                <br>2) <strong>Shot noise:</strong> ประจุเคลื่อนที่ข้าม Barrier ในสารกึ่งตัวนำ <span class="formula-code">I<sub>sh</sub> = √(2qI<sub>dc</sub>B)</span>
+                                <br>3) <strong>Contact noise:</strong> หน้าสัมผัสสวิตช์/รีเลย์ไม่สมบูรณ์ <span class="formula-code">I<sub>f</sub> = k·I<sub>dc</sub>√(B/f)</span>
+                                <br>4) <strong>Popcorn (Burst) noise:</strong> สิ่งเจือปนโลหะในสารกึ่งตัวนำ</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-box lo2-border">
+                        <h4>3. การต่อ Ground & Shielding (หน้า 30 ถึง 31)</h4>
+                        <ul>
+                            <li><strong>การเกิด Coupling 3 แบบ:</strong> Capacitive (สนามไฟฟ้า), Inductive (สนามแม่เหล็ก), Resistive (ใช้สายกราวด์ร่วมกัน)</li>
+                            <li><strong>Star / Radial Grounding vs. Parallel:</strong> การต่อแบบขนานทำให้กระแสสูงจากวงจรดิจิทัล/กำลังสร้างแรงดันตกคร่อมสายกราวด์รบกวนวงจรอะนาล็อก จึงต้อง<strong>แยกกราวด์ของแต่ละส่วนแล้วนำมารวมกันที่จุดเดียว (Star distribution / One common point)</strong></li>
+                            <li><strong>กฎ 3 ข้อของ Electric Field Shielding:</strong>
+                                <br>1) ต้องต่อ Shield ลงจุดอ้างอิงที่รับ/จ่ายประจุได้อนันต์ (Ground)
+                                <br>2) ต้องหุ้ม Shield ทั้งสาย Signal high และ Signal common
+                                <br>3) <strong>ห้ามใช้เปลือก Shield เป็นสายเดินทางกลับของสัญญาณ (Signal common) เด็ดขาด</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Force, Torque & Motion Measurement -->
+        <section id="sec-6" class="topic-section">
+            <div class="section-header">
+                <h2>06. Force, Torque, Motion, Gyroscope & GPS Measurement (หน้า 32 ถึง 37)</h2>
+            </div>
+
+            <div class="card" data-tags="lo1 lo2 calc">
+                <div class="card-header">
+                    <h3>6.1 การวัดแรง (Force Measurement), Load Cell และ Accelerometer 3 ชนิด</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1</span>
+                        <span class="badge badge-lo2">LO2</span>
+                        <span class="badge badge-calc">พาร์ทคำนวณ</span>
+                        <span class="badge badge-page">หน้า 32, 33, 34</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="sub-box">
+                        <h4>คำศัพท์การชั่งน้ำหนัก & 5 วิธีพื้นฐานในการวัดแรง</h4>
+                        <ul>
+                            <li><strong>Gross weight (น้ำหนักรวม)</strong> = <strong>Net weight</strong> (น้ำหนักสุทธิของสินค้า) + <strong>Tare weight</strong> (น้ำหนักภาชนะเปล่า)</li>
+                            <li><strong>APW (Average Piece Weight)</strong> = น้ำหนักรวม / จำนวนชิ้น</li>
+                            <li><strong>5 วิธีหลักในการวัดแรง:</strong>
+                                <br>1) <strong>Weighing scale:</strong> คานสมดุล (<span class="formula-code">F<sub>1</sub>d<sub>1</sub> = F<sub>2</sub>d<sub>2</sub></span>), ตาชั่งสปริง (<span class="formula-code">F = kx</span>), แท่นชั่ง Fairbanks (ใช้ระบบคานทดกำลัง)
+                                <br>2) <strong>วัดผ่านความเร่ง (Accelerometer):</strong> <span class="formula-code">F = kx = ma</span>
+                                <br>3) <strong>สมดุลกับแรงแม่เหล็ก (Magnetic force balance):</strong> สร้างแรงจากขดลวดแม่เหล็กไฟฟ้าต้านกับแรงที่ไม่ทราบค่า
+                                <br>4) <strong>แปลงแรงเป็นความดันของไหล (Fluid pressure):</strong> Hydraulic / Pneumatic load cell (<span class="formula-code">P = F/A</span>)
+                                <br>5) <strong>วัดการโก่งตัวของชิ้นส่วนยืดหยุ่น (Elastic deflection):</strong> ใช้ Strain-gauge load cell หรือ LVDT</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-box lo2-border">
+                        <h4>Accelerometer 3 ชนิด & Strain Gauge Load Cell</h4>
+                        <ul>
+                            <li><strong>1. Variable Capacitance Accelerometer:</strong> มวลภายใน (Seismic mass) เคลื่อนที่ทำให้ระยะห่างแผ่นเก็บประจุ d เปลี่ยน ตามสูตร <span class="formula-code">C = εA/d</span> (เหมาะกับวัด <strong>Acceleration & Motion</strong>)</li>
+                            <li><strong>2. Piezoelectric Accelerometer:</strong> มวลกดทับผลึก Piezoelectric ทำให้ปล่อยประจุไฟฟ้าเมื่อเกิดความเค้นกล (เหมาะกับวัด <strong>Vibration</strong>)</li>
+                            <li><strong>3. Piezoresistive Accelerometer:</strong> แรงทำให้เกิดความเค้นในสารกึ่งตัวนำและเปลี่ยนค่าความต้านทานไฟฟ้า (เหมาะกับวัด <strong>Force</strong>)</li>
+                            <li><strong>Young's Modulus & Strain Gauge (หน้า 34):</strong>
+                                <br>• <span class="formula-code">E = Stress / Strain = (F/A<sub>0</sub>) / (ΔL/L<sub>0</sub>) = (F·L<sub>0</sub>) / (A<sub>0</sub>·ΔL)</span>
+                                <br>• <strong>Strain Gauge (<span class="formula-code">R = ρL/A</span>):</strong> ติดแนบสนิทบนชิ้นส่วนยืดหยุ่น (Elastic member) ของ Load cell เมื่อรับแรงจะยืดหรือหดทำให้ค่า R เปลี่ยน</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-tags="lo1 lo2 exam">
+                <div class="card-header">
+                    <h3>6.2 Torque, Gyroscope 3 ชนิด, IMU และระบบระบุพิกัด GPS</h3>
+                    <div class="badges">
+                        <span class="badge badge-lo1">LO1: หลักการทำงาน</span>
+                        <span class="badge badge-exam">🔥 ออกสอบหลักการ Gyro & GPS</span>
+                        <span class="badge badge-page">หน้า 35, 36, 37</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="sub-box exam-border">
+                        <h4>Torque, Gyroscope 3 ชนิด และ IMU (หน้า 35 ถึง 36)</h4>
+                        <ul>
+                            <li><strong>Torque (แรงบิด):</strong> <span class="formula-code">τ = F × r = r·F·sinθ</span></li>
+                            <li><strong>1. Rotary (Classical) Gyroscope:</strong> อาศัยโมเมนตัมเชิงมุมของล้อหมุน มี 2 คุณสมบัติสำคัญ:
+                                <br>• <strong>Rigidity in space:</strong> แกนหมุนพยายามรักษาทิศทางเดิมในอวกาศ ใช้เป็นแกนอ้างอิงตรวจจับการเปลี่ยนทิศทางได้
+                                <br>• <strong>Precession:</strong> เมื่อออกแรงบิดตั้งฉากกับแกนหมุน แกนจะเบี่ยงทิศทางในตำแหน่งที่เหลื่อมไป 90° ตามทิศการหมุน</li>
+                            <li><strong>2. Fiber Optic Gyro (FOG):</strong> ใช้แสงเลเซอร์เดินทางสวนทางกันในขดใยแก้วนำแสง อาศัย <strong>Sagnac Effect</strong> (การหมุนทำให้เวลาเดินทางของแสงสองลำต่างกัน)</li>
+                            <li><strong>3. Vibratory MEMS Gyroscope:</strong> อาศัย <strong>Coriolis Effect</strong> (แรงปรากฏในกรอบอ้างอิงที่กำลังหมุนทำให้โครงสร้างที่สั่นเกิดการเคลื่อนที่ตั้งฉาก) ขนาดเล็กและราคาถูก</li>
+                            <li><strong>IMU (Inertial Measurement Unit):</strong> รวม <strong>3 Accelerometers</strong> (วัดความเร่งเชิงเส้น) และ <strong>3 Gyroscopes</strong> (วัดอัตราการหมุน) ไว้ในหน่วยเดียวกัน</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-box">
+                        <h4>ระบบ Global Positioning System (GPS - หน้า 36 ถึง 37)</h4>
+                        <p>แบ่งออกเป็น 3 ส่วนหลัก (3 Segments):</p>
+                        <ol>
+                            <li><strong>Space Segment (อวกาศ):</strong> ดาวเทียม 24 ดวง โคจรรอบโลกที่ความสูง <strong>20,200 km ทุกๆ 12 ชั่วโมง</strong> ออกแบบให้มองเห็นได้อย่างน้อย 4 ดวงเหนือมุมเงย 15° จากทุกจุดบนโลก ทำหน้าที่ส่งสัญญาณ</li>
+                            <li><strong>Control Segment (สถานีควบคุมภาคพื้นดิน):</strong> ติดตามดาวเทียม อัปเดตข้อมูลวงโคจร และสอบเทียบปรับตั้งนาฬิกาดาวเทียมให้ตรงกัน</li>
+                            <li><strong>User Segment (ผู้ใช้งานและเครื่องรับ):</strong> รับสัญญาณมาคำนวณระยะห่างจากสมการ <span class="formula-code">Distance = Velocity × Time = c × t</span> (เมื่อความเร็วคลื่นวิทยุ c = 299,792,458 m/s)
+                                <br>• <strong>การหาพิกัด 2 มิติ (2D):</strong> ต้องใช้ดาวเทียมอย่างน้อย <strong>3 ดวง</strong>
+                                <br>• <strong>การหาพิกัด 3 มิติ (3D):</strong> ต้องใช้ดาวเทียมอย่างน้อย <strong>4 ดวง</strong></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Master Formula Sheet Section -->
+        <section id="formula-sheet" class="topic-section">
+            <div class="section-header">
+                <h2>🧮 สรุปรวมสูตรคำนวณทั้งหมดสำหรับทวนหน้าห้องสอบ (Master Formula Sheet)</h2>
+            </div>
+
+            <div class="card" data-tags="calc exam">
+                <div class="card-header">
+                    <h3>ตารางสรุปสูตรคำนวณทุกบทใน INC352</h3>
+                    <div class="badges">
+                        <span class="badge badge-calc">รวมสูตรคำนวณ</span>
+                        <span class="badge badge-exam">🔥 ท่องก่อนเข้าห้องสอบ</span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>หัวข้อ (Topic)</th>
+                                <th>สูตรคำนวณ (Formula)</th>
+                                <th>ความหมายตัวแปร & ข้อควรระวัง</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Control Loop Error</strong></td>
+                                <td><span class="formula-code">Error = SP - PV</span></td>
+                                <td>SP = Set Point (ค่าเป้าหมาย), PV = Process Variable (ค่าที่วัดได้จริง)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Absolute & Relative Error</strong></td>
+                                <td><span class="formula-code">e<sub>i</sub> = x<sub>i</sub> - x<sub>T</sub></span> , <span class="formula-code">E<sub>i</sub>(%) = |(x<sub>i</sub> - x<sub>T</sub>)/x<sub>T</sub>| × 100</span></td>
+                                <td>หากโจทย์ให้ % Full Scale (%F.S.) ต้องหา Max Error จากค่าเต็มสเกลก่อน แล้วนำมาหารด้วยค่าที่อ่านได้จริง</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Accuracy & Precision (%)</strong></td>
+                                <td><span class="formula-code">A<sub>i</sub>(%) = 100 - E<sub>i</sub></span> , <span class="formula-code">P<sub>i</sub>(%) = [1 - |(x<sub>i</sub> - x̄)/x̄|] × 100</span></td>
+                                <td>Accuracy เทียบกับค่าจริง (x<sub>T</sub>) ส่วน Precision เทียบกับค่าเฉลี่ยของการวัดซ้ำ (x̄)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Type A & Combined Uncertainty</strong></td>
+                                <td><span class="formula-code">u<sub>A</sub> = s / √n</span> , <span class="formula-code">u<sub>c</sub> = √(u<sub>A</sub><sup>2</sup> + u<sub>B1</sub><sup>2</sup> + ...)</span> , <span class="formula-code">U<sub>E</sub> = k·u<sub>c</sub></span></td>
+                                <td>เมื่อ <span class="formula-code">s = √[ Σ(x<sub>i</sub> - μ)<sup>2</sup> / (n - 1) ]</span> (ตัวหารในรูทต้องเป็น n - 1 เสมอ)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sensitivity & Drift</strong></td>
+                                <td><span class="formula-code">S = ΔY / ΔX</span> , <span class="formula-code">Zero drift/°C = Δc / ΔT</span> , <span class="formula-code">Sensitivity drift/°C = Δm / ΔT</span></td>
+                                <td>จัดรูปกราฟเครื่องมือวัดเป็น y = mx + c โดย c คือค่าอ่านเมื่ออินพุตเป็น 0 และ m คือความชัน</td>
+                            </tr>
+                            <tr>
+                                <td><strong>First-Order Time Constant (τ)</strong></td>
+                                <td><span class="formula-code">Y(τ) = Y<sub>initial</sub> + 0.632 × (Y<sub>final</sub> - Y<sub>initial</sub>)</span></td>
+                                <td>ที่เวลาผ่านไป 1 Time constant (τ) เอาต์พุตจะเปลี่ยนแปลงไปได้ 63.2% ของผลต่างทั้งหมด</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Second-Order Parameters</strong></td>
+                                <td><span class="formula-code">K = b<sub>0</sub>/a<sub>0</sub></span> , <span class="formula-code">ω<sub>n</sub> = √(a<sub>0</sub>/a<sub>2</sub>)</span> , <span class="formula-code">ζ = (a<sub>1</sub>ω<sub>n</sub>)/(2a<sub>0</sub>)</span></td>
+                                <td>ζ = 0 (Undamped), 0 &lt; ζ &lt; 1 (Underdamped), ζ = 1 (Critically damped), ζ &gt; 1 (Overdamped)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Thermocouple EMF</strong></td>
+                                <td><span class="formula-code">V = E(T<sub>sense</sub>) - E(T<sub>ref</sub>)</span></td>
+                                <td>ตารางมาตรฐานอ้างอิงที่ 0 °C เสมอ หากจุดอ้างอิงไม่ได้อยู่ที่ 0 °C ต้องนำแรงดันของจุดอ้างอิงมาลบออก</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RTD & Thermistor</strong></td>
+                                <td>RTD: <span class="formula-code">R<sub>t</sub> = R<sub>0</sub>(1 + α·t)</span><br>Thermistor: <span class="formula-code">R<sub>T</sub> = R<sub>0</sub>·exp[B(1/T - 1/T<sub>0</sub>)]</span></td>
+                                <td>Pt100 มี R<sub>0</sub> = 100 Ω ที่ 0 °C ส่วนสูตร Thermistor ต้องแทนค่าอุณหภูมิ T และ T<sub>0</sub> ในหน่วยเคลวิน (K)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wheatstone Bridge</strong></td>
+                                <td>สมดุล: <span class="formula-code">R<sub>1</sub>/R<sub>2</sub> = R<sub>3</sub>/R<sub>4</sub></span><br>ไม่สมดุล: <span class="formula-code">δV<sub>o</sub> ≈ [ δR<sub>1</sub> / (R<sub>1</sub> + R<sub>2</sub>) ] · V<sub>s</sub></span></td>
+                                <td>สำหรับการเปลี่ยนแปลงความต้านทานเล็กน้อยของ RTD: <span class="formula-code">δR<sub>1</sub> = R<sub>0</sub>·α·ΔT</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Filter Attenuation & Noise</strong></td>
+                                <td><span class="formula-code">dB = 20·log<sub>10</sub>(V<sub>out</sub>/V<sub>in</sub>)</span> , <span class="formula-code">V<sub>T</sub> = √(4kTBR)</span> , <span class="formula-code">I<sub>sh</sub> = √(2qI<sub>dc</sub>B)</span></td>
+                                <td>Cutoff frequency คือจุดที่ V<sub>out</sub>/V<sub>in</sub> = 0.707 หรือลดทอนลง -3 dB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Force, Young's Modulus & GPS</strong></td>
+                                <td><span class="formula-code">E = (F·L<sub>0</sub>)/(A<sub>0</sub>·ΔL)</span> , <span class="formula-code">C = εA/d</span> , <span class="formula-code">Distance = c × t</span></td>
+                                <td>ความเร็วแสง/คลื่นวิทยุ c = 299,792,458 m/s</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function filterContent() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterByTag(tag, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const tags = card.getAttribute('data-tags') || '';
+                if (tag === 'all' || tags.includes(tag)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
